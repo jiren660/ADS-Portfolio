@@ -1,5 +1,5 @@
 var DEFAULT_PORTFOLIO = {
-    defaultsVersion: 5,
+    defaultsVersion: 6,
     theme: "obsidian",
     hero: {
         introLabel: "BS Computer Science",
@@ -95,25 +95,25 @@ var DEFAULT_PORTFOLIO = {
             id: "proj-3",
             title: "Captain Tams",
             desc: "A collaborative web project developed for Captain Tams to manage Project Developments.",
-            tools: "PHP, Web App, GitHub",
-            link: "https://github.com/jajames-22/Captain_tams",
-            btnText: "View Source Code"
+            tools: "PHP, Web App, Vercel",
+            link: "https://captain-task-assignment-monitoring.vercel.app/",
+            btnText: "View Project"
         },
         {
             id: "proj-4",
             title: "Travel Request Approval System",
             desc: "A web-based system that streamlines submitting, reviewing, and approving travel requests with expense tracking, status monitoring, and employee/admin role management.",
-            tools: "PHP, MySQL, JavaScript, CSS",
-            link: "https://github.com/jiren660/Travel-Request-Approval-System",
-            btnText: "View Source Code"
+            tools: "PHP, MySQL, JavaScript, Vercel",
+            link: "https://travel-request-approval-zeta.vercel.app/main/login.php",
+            btnText: "View Project"
         },
         {
             id: "proj-5",
             title: "School Announcement Portal",
             desc: "A school announcement and bulletin board portal with role-based access for admins, announcers, and students to publish, manage, and view campus updates.",
-            tools: "PHP, MySQL, HTML, CSS, JavaScript",
-            link: "https://github.com/jiren660/School-Announcement-Portal",
-            btnText: "View Source Code"
+            tools: "PHP, MySQL, HTML, CSS, Vercel",
+            link: "https://school-announcement-portal-system.vercel.app/",
+            btnText: "View Project"
         }
     ],
     contact: {
@@ -179,6 +179,41 @@ function mergePortfolioData(parsed) {
                 }
             });
         }
+    }
+
+    if (!parsed.defaultsVersion || parsed.defaultsVersion < 6) {
+        var vercelUpdates = {
+            "captain tams": {
+                oldLink: "https://github.com/jajames-22/Captain_tams",
+                newLink: "https://captain-task-assignment-monitoring.vercel.app/",
+                oldTools: "PHP, Web App, GitHub",
+                newTools: "PHP, Web App, Vercel"
+            },
+            "travel request approval system": {
+                oldLink: "https://github.com/jiren660/Travel-Request-Approval-System",
+                newLink: "https://travel-request-approval-zeta.vercel.app/main/login.php",
+                oldTools: "PHP, MySQL, JavaScript, CSS",
+                newTools: "PHP, MySQL, JavaScript, Vercel"
+            },
+            "school announcement portal": {
+                oldLink: "https://github.com/jiren660/School-Announcement-Portal",
+                newLink: "https://school-announcement-portal-system.vercel.app/",
+                oldTools: "PHP, MySQL, HTML, CSS, JavaScript",
+                newTools: "PHP, MySQL, HTML, CSS, Vercel"
+            }
+        };
+        projects = projects.map(function(p) {
+            var key = (p.title || "").toLowerCase();
+            var upd = vercelUpdates[key];
+            if (upd && (!p.link || p.link === upd.oldLink || p.link === upd.newLink)) {
+                p.link = upd.newLink;
+                p.btnText = "View Project";
+                if (!p.tools || p.tools === upd.oldTools) {
+                    p.tools = upd.newTools;
+                }
+            }
+            return p;
+        });
     }
 
     var aboutData = Object.assign({}, base.about, parsed.about || {});
