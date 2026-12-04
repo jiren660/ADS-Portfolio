@@ -372,24 +372,12 @@
             window.addEventListener('scroll', updateScrollUI, { passive: true });
             updateScrollUI();
 
-            // Smooth Eased Scrolling + Destination Arrival Animation on Navbar & Anchor Clicks
+            // Smooth Eased Scrolling on Navbar & Anchor Clicks
             var activeScrollFrame = null;
-            var arrivalTimeout = null;
-
-            function triggerArrivalAnimation(targetEl) {
-                if (!targetEl) return;
-                targetEl.classList.add('active');
-                targetEl.classList.remove('nav-arriving');
-                void targetEl.offsetWidth;
-                targetEl.classList.add('nav-arriving');
-                clearTimeout(arrivalTimeout);
-                arrivalTimeout = setTimeout(function() {
-                    targetEl.classList.remove('nav-arriving');
-                }, 1100);
-            }
 
             function smoothScrollToSection(targetEl) {
                 if (!targetEl) return;
+                targetEl.classList.add('active');
                 var headerOffset = targetEl.id === 'home' ? 0 : 80;
                 var startY = window.scrollY || window.pageYOffset;
                 var maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -400,7 +388,6 @@
 
                 if (Math.abs(distance) < 4) {
                     window.scrollTo(0, targetY);
-                    triggerArrivalAnimation(targetEl);
                     return;
                 }
 
@@ -412,9 +399,8 @@
                 var prevScrollBehavior = document.documentElement.style.scrollBehavior;
                 document.documentElement.style.scrollBehavior = 'auto';
 
-                var duration = Math.min(1150, Math.max(700, Math.abs(distance) * 0.55));
+                var duration = Math.min(1100, Math.max(650, Math.abs(distance) * 0.5));
                 var startTime = null;
-                var arrivalTriggered = false;
 
                 function easeInOutQuart(t) {
                     return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
@@ -427,11 +413,6 @@
                     var eased = easeInOutQuart(progress);
 
                     window.scrollTo(0, startY + distance * eased);
-
-                    if (!arrivalTriggered && progress >= 0.78) {
-                        arrivalTriggered = true;
-                        triggerArrivalAnimation(targetEl);
-                    }
 
                     if (progress < 1) {
                         activeScrollFrame = requestAnimationFrame(step);

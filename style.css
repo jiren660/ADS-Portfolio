@@ -197,46 +197,6 @@ header {
     transition: all 0.4s var(--ease-premium);
 }
 
-/* Navbar Click Section Arrival Animations */
-@keyframes navSectionArrive {
-    0% {
-        opacity: 0.35;
-        transform: translateY(24px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes navLineSweep {
-    0% {
-        transform: scaleX(0);
-        opacity: 0.2;
-    }
-    100% {
-        transform: scaleX(1);
-        opacity: 1;
-    }
-}
-
-.nav-arriving .stagger-1 {
-    animation: navSectionArrive 0.65s var(--ease-premium) 0.04s both;
-}
-
-.nav-arriving .stagger-2 {
-    animation: navSectionArrive 0.7s var(--ease-premium) 0.14s both;
-}
-
-.nav-arriving .stagger-3 {
-    animation: navSectionArrive 0.75s var(--ease-premium) 0.24s both;
-}
-
-.nav-arriving .about-header .line {
-    transform-origin: left center;
-    animation: navLineSweep 0.75s var(--ease-premium) 0.08s both;
-}
-
 header.scrolled {
     background: var(--header-scrolled-bg);
     backdrop-filter: blur(20px);
@@ -315,7 +275,6 @@ nav {
 .nav-links a.active {
     color: var(--accent-color);
     opacity: 1;
-    transform: translateY(-2px);
 }
 
 .nav-links a:hover::after,
