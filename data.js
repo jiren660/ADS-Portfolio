@@ -51,6 +51,22 @@ var DEFAULT_PORTFOLIO = {
             tools: "PHP, Web App, GitHub",
             link: "https://github.com/jajames-22/Captain_tams",
             btnText: "View Source Code"
+        },
+        {
+            id: "proj-4",
+            title: "Travel Request Approval System",
+            desc: "A web-based system that streamlines submitting, reviewing, and approving travel requests with expense tracking, status monitoring, and employee/admin role management.",
+            tools: "PHP, MySQL, JavaScript, CSS",
+            link: "https://github.com/jiren660/Travel-Request-Approval-System",
+            btnText: "View Source Code"
+        },
+        {
+            id: "proj-5",
+            title: "School Announcement Portal",
+            desc: "A school announcement and bulletin board portal with role-based access for admins, announcers, and students to publish, manage, and view campus updates.",
+            tools: "PHP, MySQL, HTML, CSS, JavaScript",
+            link: "https://github.com/jiren660/School-Announcement-Portal",
+            btnText: "View Source Code"
         }
     ],
     contact: {
