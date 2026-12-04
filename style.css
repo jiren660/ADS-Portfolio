@@ -186,7 +186,7 @@ body::before {
 .reveal.active .stagger-3 { opacity: 1; transform: translateY(0); transition-delay: 0.45s; }
 
 .container {
-    max-width: 1280px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 2rem;
 }
@@ -636,52 +636,28 @@ nav {
 /* Projects Section */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.6rem;
 }
 
+.projects-grid.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Balanced 2 + 3 Bento Grid for 5 projects (no awkward empty gap) */
 .projects-grid.cols-5 {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.9rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.5rem;
 }
 
 .projects-grid.cols-5 .project-card {
-    padding: 1.35rem;
-    border-radius: 22px;
+    grid-column: span 2;
+    padding: 2rem;
 }
 
-.projects-grid.cols-5 .project-index {
-    font-size: 0.65rem;
-    letter-spacing: 2px;
-    margin-bottom: 0.6rem;
-}
-
-.projects-grid.cols-5 .project-card h3 {
-    font-size: 1.08rem;
-    margin-bottom: 0.65rem;
-    line-height: 1.25;
-}
-
-.projects-grid.cols-5 .project-desc {
-    font-size: 0.83rem;
-    line-height: 1.55;
-    margin-bottom: 1rem;
-}
-
-.projects-grid.cols-5 .project-tags {
-    gap: 0.38rem;
-    margin-bottom: 1.2rem;
-}
-
-.projects-grid.cols-5 .project-card .tag {
-    font-size: 0.67rem;
-    padding: 0.25rem 0.6rem;
-}
-
-.projects-grid.cols-5 .project-btn {
-    width: 100%;
-    padding: 0.68rem 0.9rem;
-    font-size: 0.78rem;
+.projects-grid.cols-5 .project-card:nth-child(1),
+.projects-grid.cols-5 .project-card:nth-child(2) {
+    grid-column: span 3;
 }
 
 .project-card {
@@ -896,18 +872,20 @@ footer {
 }
 
 /* Responsive Design */
-@media (max-width: 1080px) {
-    .projects-grid.cols-5 {
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 1.25rem;
-    }
-
-    .projects-grid.cols-5 .project-card {
-        padding: 1.75rem;
-    }
-}
-
 @media (max-width: 1024px) {
+    .projects-grid.cols-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-grid.cols-5 .project-card,
+    .projects-grid.cols-5 .project-card:nth-child(1),
+    .projects-grid.cols-5 .project-card:nth-child(2) {
+        grid-column: span 1;
+    }
+
+    .projects-grid.cols-5 .project-card:last-child {
+        grid-column: 1 / -1;
+    }
     .container {
         padding: 0 3rem;
     }
@@ -1045,8 +1023,17 @@ footer {
         font-size: 1.9rem;
     }
 
-    .projects-grid {
+    .projects-grid,
+    .projects-grid.cols-4,
+    .projects-grid.cols-5 {
         grid-template-columns: 1fr;
+    }
+
+    .projects-grid.cols-5 .project-card,
+    .projects-grid.cols-5 .project-card:nth-child(1),
+    .projects-grid.cols-5 .project-card:nth-child(2),
+    .projects-grid.cols-5 .project-card:last-child {
+        grid-column: span 1;
     }
 
     .contact-me {

@@ -255,6 +255,7 @@
                 if (data.projects && Array.isArray(data.projects)) {
                     var projectsContainer = document.getElementById('projectsGrid');
                     projectsContainer.innerHTML = '';
+                    projectsContainer.classList.toggle('cols-4', data.projects.length === 4);
                     projectsContainer.classList.toggle('cols-5', data.projects.length === 5);
                     data.projects.forEach(function(proj, index) {
                         var card = document.createElement('div');
