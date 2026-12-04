@@ -399,9 +399,8 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 11.5rem 0 8rem;
+    padding: 7rem 0 4.5rem;
     gap: 4rem;
-    min-height: 92vh;
 }
 
 .hero-text {
@@ -550,18 +549,14 @@ nav {
 }
 
 /* Section Headers */
-.about {
-    padding: 7rem 0 8rem;
-    scroll-margin-top: 80px;
-}
-
+.about,
 .work {
-    padding: 7rem 0 8rem;
+    padding: 2rem 0 5.5rem;
     scroll-margin-top: 80px;
 }
 
 #contact {
-    padding: 7rem 0 9rem;
+    padding: 2rem 0 6.5rem;
     scroll-margin-top: 80px;
 }
 
@@ -569,7 +564,7 @@ nav {
     display: flex;
     align-items: center;
     gap: 2.5rem;
-    margin-bottom: 4rem;
+    margin-bottom: 2.5rem;
 }
 
 .about-header h2 {
@@ -898,7 +893,7 @@ footer {
     }
 
     .hero {
-        padding: 10rem 0 6rem;
+        padding: 6.5rem 0 4rem;
         gap: 3rem;
     }
 
@@ -945,7 +940,7 @@ footer {
 
     .hero {
         flex-direction: column-reverse;
-        padding-top: 8.5rem;
+        padding-top: 6rem;
         text-align: center;
         gap: 3rem;
         min-height: auto;
@@ -999,7 +994,7 @@ footer {
     }
 
     .hero {
-        padding-top: 7.5rem;
+        padding-top: 5.5rem;
     }
 
     .headline {
@@ -1014,7 +1009,7 @@ footer {
     .about,
     .work,
     #contact {
-        padding: 5rem 0;
+        padding: 2rem 0 4rem;
     }
 
     .about-header h2 {

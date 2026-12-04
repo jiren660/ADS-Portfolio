@@ -390,9 +390,10 @@
 
             function smoothScrollToSection(targetEl) {
                 if (!targetEl) return;
-                var headerOffset = targetEl.id === 'home' ? 0 : 72;
+                var headerOffset = targetEl.id === 'home' ? 0 : 80;
                 var startY = window.scrollY || window.pageYOffset;
-                var targetY = Math.max(0, targetEl.offsetTop - headerOffset);
+                var maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+                var targetY = Math.min(maxScrollY, Math.max(0, targetEl.offsetTop - headerOffset));
                 var distance = targetY - startY;
 
                 setActiveNav(targetEl.id);
