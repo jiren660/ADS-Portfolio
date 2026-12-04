@@ -1,4 +1,5 @@
 var DEFAULT_PORTFOLIO = {
+    defaultsVersion: 2,
     theme: "obsidian",
     hero: {
         introLabel: "BS Computer Science",
@@ -90,13 +91,9 @@ function mergePortfolioData(parsed) {
         return base;
     }
 
-    return {
-        theme: parsed.theme || base.theme,
-        hero: Object.assign({}, base.hero, parsed.hero || {}),
-        about: Object.assign({}, base.about, parsed.about || {}),
-        profile: Object.assign({}, base.profile, parsed.profile || {}),
-        skills: Array.isArray(parsed.skills) ? parsed.skills.slice() : base.skills,
-        projects: Array.isArray(parsed.projects) ? parsed.projects.map(function(p, idx) {
+    var projects;
+    if (Array.isArray(parsed.projects)) {
+        projects = parsed.projects.map(function(p, idx) {
             return Object.assign({
                 id: "proj-" + (idx + 1),
                 title: "",
@@ -105,7 +102,35 @@ function mergePortfolioData(parsed) {
                 link: "",
                 btnText: "View Project"
             }, p || {});
-        }) : base.projects,
+        });
+    } else {
+        projects = base.projects;
+    }
+
+    if (!parsed.defaultsVersion || parsed.defaultsVersion < base.defaultsVersion) {
+        if (projects.length === 0) {
+            projects = base.projects;
+        } else {
+            base.projects.forEach(function(defProj) {
+                var exists = projects.some(function(p) {
+                    return (p.link && p.link === defProj.link) ||
+                        (p.title && p.title.toLowerCase() === defProj.title.toLowerCase());
+                });
+                if (!exists) {
+                    projects.push(defProj);
+                }
+            });
+        }
+    }
+
+    return {
+        defaultsVersion: base.defaultsVersion,
+        theme: parsed.theme || base.theme,
+        hero: Object.assign({}, base.hero, parsed.hero || {}),
+        about: Object.assign({}, base.about, parsed.about || {}),
+        profile: Object.assign({}, base.profile, parsed.profile || {}),
+        skills: Array.isArray(parsed.skills) ? parsed.skills.slice() : base.skills,
+        projects: projects,
         contact: Object.assign({}, base.contact, parsed.contact || {}),
         footer: Object.assign({}, base.footer, parsed.footer || {})
     };
@@ -115,7 +140,12 @@ function getPortfolioData() {
     try {
         var stored = localStorage.getItem("kim_portfolio_data");
         if (stored) {
-            return mergePortfolioData(JSON.parse(stored));
+            var parsed = JSON.parse(stored);
+            var merged = mergePortfolioData(parsed);
+            if (!parsed.defaultsVersion || parsed.defaultsVersion < DEFAULT_PORTFOLIO.defaultsVersion) {
+                localStorage.setItem("kim_portfolio_data", JSON.stringify(merged));
+            }
+            return merged;
         }
     } catch (e) {
         console.error(e);
