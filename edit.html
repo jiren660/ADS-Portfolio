@@ -771,7 +771,8 @@
                     canvas.height = h;
                     var ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, w, h);
-                    var dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    var outType = (file.type === 'image/png' || file.type === 'image/webp') ? 'image/webp' : 'image/jpeg';
+                    var dataUrl = canvas.toDataURL(outType, 0.88);
                     document.getElementById('inputHeroPhotoUrl').value = dataUrl;
                     updatePhotoPreview(dataUrl);
                     markDirty(true);
