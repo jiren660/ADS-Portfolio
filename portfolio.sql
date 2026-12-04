@@ -19,8 +19,8 @@ CREATE TABLE IF NOT EXISTS `portfolio_settings` (
     `about_p2` TEXT,
     `about_p3` TEXT,
     `contact_intro` TEXT,
-    `contact_fb_text` VARCHAR(255) DEFAULT 'facebook.com/jiren606',
-    `contact_fb_url` VARCHAR(255) DEFAULT 'https://www.facebook.com/jiren606',
+    `contact_fb_text` VARCHAR(255) DEFAULT 'facebook.com/errrrorr404',
+    `contact_fb_url` VARCHAR(255) DEFAULT 'https://www.facebook.com/errrrorr404',
     `contact_email` VARCHAR(255) DEFAULT 'natividad.kim06@gmail.com',
     `footer_text` VARCHAR(255) DEFAULT '© 2025 Kim Natividad. All Rights Reserved.',
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -62,8 +62,8 @@ INSERT INTO `portfolio_settings` (
     'I enjoy building websites and developing systems that solve real-world problems. I work with both front-end and back-end development, from designing user interfaces to managing databases and system functions.',
     'I\'m also interested in software development, information systems, and technology. I enjoy learning new tools, exploring creative ideas, and turning them into useful and practical solutions.',
     'Feel free to message or contact me through any of my accounts below:',
-    'facebook.com/jiren606',
-    'https://www.facebook.com/jiren606',
+    'facebook.com/errrrorr404',
+    'https://www.facebook.com/errrrorr404',
     'natividad.kim06@gmail.com',
     '© 2025 Kim Natividad. All Rights Reserved.'
 );

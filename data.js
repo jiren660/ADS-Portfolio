@@ -1,5 +1,5 @@
 var DEFAULT_PORTFOLIO = {
-    defaultsVersion: 4,
+    defaultsVersion: 5,
     theme: "obsidian",
     hero: {
         introLabel: "BS Computer Science",
@@ -118,8 +118,8 @@ var DEFAULT_PORTFOLIO = {
     ],
     contact: {
         intro: "Feel free to message or contact me through any of my accounts below:",
-        facebookText: "facebook.com/jiren606",
-        facebookUrl: "https://www.facebook.com/jiren606",
+        facebookText: "facebook.com/errrrorr404",
+        facebookUrl: "https://www.facebook.com/errrrorr404",
         email: "natividad.kim06@gmail.com"
     },
     footer: {
@@ -212,6 +212,16 @@ function mergePortfolioData(parsed) {
 
     var flatSkills = flattenSkillGroups(skillGroups);
 
+    var contactData = Object.assign({}, base.contact, parsed.contact || {});
+    if (!parsed.defaultsVersion || parsed.defaultsVersion < 5) {
+        if (!contactData.facebookText || contactData.facebookText === "facebook.com/jiren606") {
+            contactData.facebookText = base.contact.facebookText;
+        }
+        if (!contactData.facebookUrl || contactData.facebookUrl === "https://www.facebook.com/jiren606") {
+            contactData.facebookUrl = base.contact.facebookUrl;
+        }
+    }
+
     return {
         defaultsVersion: base.defaultsVersion,
         theme: parsed.theme || base.theme,
@@ -221,7 +231,7 @@ function mergePortfolioData(parsed) {
         skillGroups: skillGroups,
         skills: flatSkills,
         projects: projects,
-        contact: Object.assign({}, base.contact, parsed.contact || {}),
+        contact: contactData,
         footer: Object.assign({}, base.footer, parsed.footer || {})
     };
 }
