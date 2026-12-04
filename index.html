@@ -20,10 +20,11 @@
     <div class="glow-orb" style="bottom: 10%; left: 10%;"></div>
 
     <header>
+        <div class="scroll-progress" id="scrollProgress"></div>
         <nav class="container">
             <a href="#home" class="logo">PORTFOLIO</a>
             <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
+                <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -330,14 +331,141 @@
                 });
             }
 
-            // Header Scroll Effect
+            // Header Scroll Effect, Progress Bar & Active Nav Scroll-Spy
             var header = document.querySelector('header');
-            window.addEventListener('scroll', function() {
-                if (window.scrollY > 50) {
+            var scrollProgress = document.getElementById('scrollProgress');
+            var navLinkItems = document.querySelectorAll('.nav-links a');
+            var sections = document.querySelectorAll('main section[id]');
+            var isProgrammaticScroll = false;
+
+            function setActiveNav(id) {
+                navLinkItems.forEach(function(link) {
+                    if (link.getAttribute('href') === '#' + id) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+
+            function updateScrollUI() {
+                var scrollTop = window.scrollY || window.pageYOffset;
+                if (scrollTop > 50) {
                     header.classList.add('scrolled');
                 } else {
                     header.classList.remove('scrolled');
                 }
+
+                if (scrollProgress) {
+                    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                    scrollProgress.style.width = pct + '%';
+                }
+
+                if (!isProgrammaticScroll) {
+                    var currentId = 'home';
+                    var triggerPoint = scrollTop + window.innerHeight * 0.35;
+                    sections.forEach(function(sec) {
+                        if (sec.offsetTop <= triggerPoint) {
+                            currentId = sec.id;
+                        }
+                    });
+                    if ((window.innerHeight + scrollTop) >= (document.documentElement.scrollHeight - 20)) {
+                        currentId = sections[sections.length - 1].id;
+                    }
+                    setActiveNav(currentId);
+                }
+            }
+
+            window.addEventListener('scroll', updateScrollUI, { passive: true });
+            updateScrollUI();
+
+            // Smooth Eased Scrolling + Destination Arrival Animation on Navbar & Anchor Clicks
+            var activeScrollFrame = null;
+            var arrivalTimeout = null;
+
+            function triggerArrivalAnimation(targetEl) {
+                if (!targetEl) return;
+                targetEl.classList.add('active');
+                targetEl.classList.remove('nav-arriving');
+                void targetEl.offsetWidth;
+                targetEl.classList.add('nav-arriving');
+                clearTimeout(arrivalTimeout);
+                arrivalTimeout = setTimeout(function() {
+                    targetEl.classList.remove('nav-arriving');
+                }, 1300);
+            }
+
+            function smoothScrollToSection(targetEl) {
+                if (!targetEl) return;
+                var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var headerOffset = targetEl.id === 'home' ? 0 : 72;
+                var startY = window.scrollY || window.pageYOffset;
+                var targetY = Math.max(0, targetEl.getBoundingClientRect().top + startY - headerOffset);
+                var distance = targetY - startY;
+
+                setActiveNav(targetEl.id);
+
+                if (prefersReduced || Math.abs(distance) < 4) {
+                    window.scrollTo(0, targetY);
+                    triggerArrivalAnimation(targetEl);
+                    return;
+                }
+
+                if (activeScrollFrame) {
+                    cancelAnimationFrame(activeScrollFrame);
+                }
+
+                isProgrammaticScroll = true;
+                var prevScrollBehavior = document.documentElement.style.scrollBehavior;
+                document.documentElement.style.scrollBehavior = 'auto';
+
+                var duration = Math.min(900, Math.max(480, Math.abs(distance) * 0.45));
+                var startTime = null;
+                var arrivalTriggered = false;
+
+                function easeInOutCubic(t) {
+                    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+                }
+
+                function step(timestamp) {
+                    if (!startTime) startTime = timestamp;
+                    var elapsed = timestamp - startTime;
+                    var progress = Math.min(elapsed / duration, 1);
+                    var eased = easeInOutCubic(progress);
+
+                    window.scrollTo(0, startY + distance * eased);
+
+                    if (!arrivalTriggered && progress >= 0.72) {
+                        arrivalTriggered = true;
+                        triggerArrivalAnimation(targetEl);
+                    }
+
+                    if (progress < 1) {
+                        activeScrollFrame = requestAnimationFrame(step);
+                    } else {
+                        document.documentElement.style.scrollBehavior = prevScrollBehavior;
+                        isProgrammaticScroll = false;
+                        activeScrollFrame = null;
+                        if (history.replaceState) {
+                            history.replaceState(null, '', '#' + targetEl.id);
+                        }
+                    }
+                }
+
+                activeScrollFrame = requestAnimationFrame(step);
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    var href = anchor.getAttribute('href');
+                    if (!href || href === '#') return;
+                    var targetEl = document.querySelector(href);
+                    if (targetEl) {
+                        e.preventDefault();
+                        smoothScrollToSection(targetEl);
+                    }
+                });
             });
 
             // Scroll Reveal Animation
