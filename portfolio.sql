@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS `portfolio_settings` (
     `about_title` VARCHAR(255) DEFAULT 'About Me',
     `about_p1` TEXT,
     `about_p2` TEXT,
+    `about_p3` TEXT,
     `contact_intro` TEXT,
     `contact_fb_text` VARCHAR(255) DEFAULT 'facebook.com/jiren606',
     `contact_fb_url` VARCHAR(255) DEFAULT 'https://www.facebook.com/jiren606',
@@ -46,7 +47,7 @@ CREATE TABLE IF NOT EXISTS `portfolio_projects` (
 -- Insert Default Initial Data
 INSERT INTO `portfolio_settings` (
     `theme`, `hero_intro`, `hero_name`, `hero_tagline`, `hero_bio`,
-    `btn_projects_text`, `btn_contact_text`, `about_title`, `about_p1`, `about_p2`,
+    `btn_projects_text`, `btn_contact_text`, `about_title`, `about_p1`, `about_p2`, `about_p3`,
     `contact_intro`, `contact_fb_text`, `contact_fb_url`, `contact_email`, `footer_text`
 ) VALUES (
     'obsidian',
@@ -57,8 +58,9 @@ INSERT INTO `portfolio_settings` (
     'View Projects',
     'Contact Me',
     'About Me',
-    'Hi, I am Kim Natividad, a BS Computer Science student at Western Mindanao State University (WMSU) in Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.',
-    'My main focus is on web development and information systems. I enjoy creating practical solutions that help organize data, streamline workflows, and solve real-world problems.',
+    'Hi, I\'m Kim Natividad, a BS Computer Science student at Western Mindanao State University (WMSU) in Zamboanga City.',
+    'I enjoy building websites and developing systems that solve real-world problems. I work with both front-end and back-end development, from designing user interfaces to managing databases and system functions.',
+    'I\'m also interested in software development, information systems, and technology. I enjoy learning new tools, exploring creative ideas, and turning them into useful and practical solutions.',
     'Feel free to message or contact me through any of my accounts below:',
     'facebook.com/jiren606',
     'https://www.facebook.com/jiren606',

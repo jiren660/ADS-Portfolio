@@ -79,23 +79,19 @@
                 <div class="about-text stagger-2">
                     <span class="label">Background</span>
                     <p id="aboutP1">
-                        Hi, I am Kim Natividad, a BS Computer Science student at Western Mindanao State University (WMSU)
-                        in Zamboanga City. I enjoy coding websites and learning software development from front-end
-                        design to back-end logic.
+                        Hi, I'm Kim Natividad, a BS Computer Science student at Western Mindanao State University (WMSU)
+                        in Zamboanga City.
                     </p>
                     <p id="aboutP2">
-                        My main focus is on web development and information systems. I enjoy creating practical solutions
-                        that help organize data, streamline workflows, and solve real-world problems.
+                        I enjoy building websites and developing systems that solve real-world problems. I work with
+                        both front-end and back-end development, from designing user interfaces to managing databases
+                        and system functions.
                     </p>
-
-                    <h3>Skills &amp; Technologies</h3>
-                    <div class="project-tags" id="skillsList">
-                        <span class="tag">HTML &amp; CSS</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">PHP &amp; MySQL</span>
-                        <span class="tag">Database Management</span>
-                        <span class="tag">Git &amp; GitHub</span>
-                    </div>
+                    <p id="aboutP3">
+                        I'm also interested in software development, information systems, and technology. I enjoy
+                        learning new tools, exploring creative ideas, and turning them into useful and practical
+                        solutions.
+                    </p>
                 </div>
                 <div class="personal-details stagger-3">
                     <div class="detail-item">
@@ -119,6 +115,11 @@
                         <p id="profileLocation">Zamboanga City, Philippines</p>
                     </div>
                 </div>
+            </div>
+
+            <div class="skills-section stagger-3">
+                <h3 class="skills-heading">Skills &amp; Technologies</h3>
+                <div class="skills-groups-grid" id="skillsGroupsGrid"></div>
             </div>
         </section>
 
@@ -227,6 +228,11 @@
                     if (data.about.title) document.getElementById('aboutTitle').textContent = data.about.title;
                     if (data.about.p1) document.getElementById('aboutP1').textContent = data.about.p1;
                     if (data.about.p2) document.getElementById('aboutP2').textContent = data.about.p2;
+                    var aboutP3El = document.getElementById('aboutP3');
+                    if (aboutP3El) {
+                        aboutP3El.textContent = data.about.p3 || '';
+                        aboutP3El.style.display = data.about.p3 ? '' : 'none';
+                    }
                 }
 
                 if (data.profile) {
@@ -247,14 +253,36 @@
                     }
                 }
 
-                if (data.skills && Array.isArray(data.skills)) {
-                    var skillsContainer = document.getElementById('skillsList');
-                    skillsContainer.innerHTML = '';
-                    data.skills.forEach(function(skill) {
-                        var span = document.createElement('span');
-                        span.className = 'tag';
-                        span.textContent = skill;
-                        skillsContainer.appendChild(span);
+                var skillsGroupsGrid = document.getElementById('skillsGroupsGrid');
+                if (skillsGroupsGrid) {
+                    skillsGroupsGrid.innerHTML = '';
+                    var groupsToRender = Array.isArray(data.skillGroups) && data.skillGroups.length > 0
+                        ? data.skillGroups
+                        : [{ category: 'Skills & Technologies', items: data.skills || [] }];
+
+                    groupsToRender.forEach(function(group) {
+                        if (!group || !Array.isArray(group.items) || group.items.length === 0) return;
+
+                        var card = document.createElement('div');
+                        card.className = 'skill-group-card';
+
+                        var title = document.createElement('span');
+                        title.className = 'skill-group-title';
+                        title.textContent = group.category || 'Skills';
+
+                        var tags = document.createElement('div');
+                        tags.className = 'project-tags';
+
+                        group.items.forEach(function(skill) {
+                            var span = document.createElement('span');
+                            span.className = 'tag';
+                            span.textContent = skill;
+                            tags.appendChild(span);
+                        });
+
+                        card.appendChild(title);
+                        card.appendChild(tags);
+                        skillsGroupsGrid.appendChild(card);
                     });
                 }
 

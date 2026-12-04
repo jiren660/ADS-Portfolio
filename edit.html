@@ -179,6 +179,11 @@
                 <textarea id="inputAboutP2" rows="3" placeholder="Second paragraph description..."></textarea>
             </div>
 
+            <div class="form-group">
+                <label for="inputAboutP3">Third Paragraph</label>
+                <textarea id="inputAboutP3" rows="3" placeholder="Third paragraph description..."></textarea>
+            </div>
+
             <div class="subsection-title">Profile Card &amp; Info Details</div>
 
             <div class="form-row">
@@ -222,6 +227,7 @@
                 <div class="skills-list-edit" id="skillsListEdit"></div>
 
                 <div class="add-skill-box">
+                    <select id="selectSkillGroup" aria-label="Skill Category"></select>
                     <input type="text" id="inputNewSkill" placeholder="Add a skill (press Enter or click Add)">
                     <button type="button" class="btn btn-primary" id="btnAddSkill">+ Add Skill</button>
                 </div>
@@ -305,7 +311,7 @@
 
     <script>
         var currentData = getPortfolioData();
-        var editingSkillIndex = -1;
+        var editingSkillPos = null;
         var isDirty = false;
         var pendingModalConfirm = null;
 
@@ -388,6 +394,7 @@
             document.getElementById('inputAboutTitle').value = currentData.about.title || '';
             document.getElementById('inputAboutP1').value = currentData.about.p1 || '';
             document.getElementById('inputAboutP2').value = currentData.about.p2 || '';
+            document.getElementById('inputAboutP3').value = currentData.about.p3 || '';
 
             document.getElementById('inputProfileName').value = currentData.profile.fullName || '';
             document.getElementById('inputProfileUniversity').value = currentData.profile.university || '';
@@ -406,116 +413,170 @@
             document.getElementById('inputFooterText').value = currentData.footer.text || '';
         }
 
+        function syncFlatSkills() {
+            currentData.skills = flattenSkillGroups(currentData.skillGroups);
+        }
+
+        function renderSkillGroupSelect() {
+            var select = document.getElementById('selectSkillGroup');
+            var prevVal = select.value;
+            select.innerHTML = '';
+            (currentData.skillGroups || []).forEach(function(group, gIdx) {
+                var opt = document.createElement('option');
+                opt.value = String(gIdx);
+                opt.textContent = group.category;
+                select.appendChild(opt);
+            });
+            if (prevVal && select.querySelector('option[value="' + prevVal + '"]')) {
+                select.value = prevVal;
+            }
+        }
+
         function renderSkills() {
             var container = document.getElementById('skillsListEdit');
             var badge = document.getElementById('skillsCountBadge');
             container.innerHTML = '';
-            badge.textContent = currentData.skills.length + (currentData.skills.length === 1 ? ' Skill' : ' Skills');
+            syncFlatSkills();
+            renderSkillGroupSelect();
 
-            if (currentData.skills.length === 0) {
-                var empty = document.createElement('div');
-                empty.className = 'empty-state';
-                empty.style.width = '100%';
-                empty.textContent = 'No skills yet. Add your first skill below.';
-                container.appendChild(empty);
+            var totalCount = currentData.skills.length;
+            badge.textContent = totalCount + (totalCount === 1 ? ' Skill' : ' Skills');
+
+            if (!currentData.skillGroups || currentData.skillGroups.length === 0) {
+                var emptyAll = document.createElement('div');
+                emptyAll.className = 'empty-state';
+                emptyAll.textContent = 'No skill categories configured.';
+                container.appendChild(emptyAll);
                 return;
             }
 
-            currentData.skills.forEach(function(skill, index) {
-                var chip = document.createElement('div');
-                chip.className = 'skill-chip-edit';
+            currentData.skillGroups.forEach(function(group, gIndex) {
+                var groupBox = document.createElement('div');
+                groupBox.className = 'skill-group-edit';
 
-                if (editingSkillIndex === index) {
-                    var editInput = document.createElement('input');
-                    editInput.type = 'text';
-                    editInput.className = 'skill-inline-input';
-                    editInput.value = skill;
+                var groupTitle = document.createElement('span');
+                groupTitle.className = 'skill-group-edit-title';
+                groupTitle.textContent = group.category;
+                groupBox.appendChild(groupTitle);
 
-                    function commitEdit() {
-                        var updated = editInput.value.trim();
-                        if (updated) {
-                            currentData.skills[index] = updated;
-                            markDirty(true);
+                var chipsWrap = document.createElement('div');
+                chipsWrap.className = 'skill-group-chips';
+
+                if (!group.items || group.items.length === 0) {
+                    var emptyGroup = document.createElement('span');
+                    emptyGroup.style.fontSize = '0.82rem';
+                    emptyGroup.style.color = 'var(--text-secondary)';
+                    emptyGroup.textContent = 'No skills in this category yet.';
+                    chipsWrap.appendChild(emptyGroup);
+                } else {
+                    group.items.forEach(function(skill, iIndex) {
+                        var chip = document.createElement('div');
+                        chip.className = 'skill-chip-edit';
+
+                        var isEditingThis = editingSkillPos &&
+                            editingSkillPos.groupIndex === gIndex &&
+                            editingSkillPos.itemIndex === iIndex;
+
+                        if (isEditingThis) {
+                            var editInput = document.createElement('input');
+                            editInput.type = 'text';
+                            editInput.className = 'skill-inline-input';
+                            editInput.value = skill;
+
+                            function commitEdit() {
+                                var updated = editInput.value.trim();
+                                if (updated) {
+                                    currentData.skillGroups[gIndex].items[iIndex] = updated;
+                                    syncFlatSkills();
+                                    markDirty(true);
+                                }
+                                editingSkillPos = null;
+                                renderSkills();
+                            }
+
+                            editInput.addEventListener('keydown', function(e) {
+                                if (e.key === 'Enter') {
+                                    e.preventDefault();
+                                    commitEdit();
+                                } else if (e.key === 'Escape') {
+                                    editingSkillPos = null;
+                                    renderSkills();
+                                }
+                            });
+
+                            var saveSkillBtn = document.createElement('button');
+                            saveSkillBtn.type = 'button';
+                            saveSkillBtn.className = 'chip-icon-btn';
+                            saveSkillBtn.title = 'Save Skill';
+                            saveSkillBtn.textContent = '✓';
+                            saveSkillBtn.onclick = commitEdit;
+
+                            var cancelSkillBtn = document.createElement('button');
+                            cancelSkillBtn.type = 'button';
+                            cancelSkillBtn.className = 'chip-icon-btn danger';
+                            cancelSkillBtn.title = 'Cancel';
+                            cancelSkillBtn.innerHTML = '&times;';
+                            cancelSkillBtn.onclick = function() {
+                                editingSkillPos = null;
+                                renderSkills();
+                            };
+
+                            chip.appendChild(editInput);
+                            chip.appendChild(saveSkillBtn);
+                            chip.appendChild(cancelSkillBtn);
+                            chipsWrap.appendChild(chip);
+
+                            setTimeout(function() {
+                                editInput.focus();
+                                editInput.select();
+                            }, 0);
+                            return;
                         }
-                        editingSkillIndex = -1;
-                        renderSkills();
-                    }
 
-                    editInput.addEventListener('keydown', function(e) {
-                        if (e.key === 'Enter') {
-                            e.preventDefault();
-                            commitEdit();
-                        } else if (e.key === 'Escape') {
-                            editingSkillIndex = -1;
+                        var text = document.createElement('span');
+                        text.textContent = skill;
+
+                        var editBtn = document.createElement('button');
+                        editBtn.type = 'button';
+                        editBtn.className = 'chip-icon-btn';
+                        editBtn.title = 'Edit Skill';
+                        editBtn.innerHTML = '&#9998;';
+                        editBtn.onclick = function() {
+                            editingSkillPos = { groupIndex: gIndex, itemIndex: iIndex };
                             renderSkills();
-                        }
+                        };
+
+                        var removeBtn = document.createElement('button');
+                        removeBtn.type = 'button';
+                        removeBtn.className = 'chip-icon-btn danger';
+                        removeBtn.innerHTML = '&times;';
+                        removeBtn.title = 'Remove Skill';
+                        removeBtn.onclick = function() {
+                            currentData.skillGroups[gIndex].items.splice(iIndex, 1);
+                            editingSkillPos = null;
+                            syncFlatSkills();
+                            markDirty(true);
+                            renderSkills();
+                        };
+
+                        chip.appendChild(text);
+                        chip.appendChild(editBtn);
+                        chip.appendChild(removeBtn);
+                        chipsWrap.appendChild(chip);
                     });
-
-                    var saveSkillBtn = document.createElement('button');
-                    saveSkillBtn.type = 'button';
-                    saveSkillBtn.className = 'chip-icon-btn';
-                    saveSkillBtn.title = 'Save Skill';
-                    saveSkillBtn.textContent = '✓';
-                    saveSkillBtn.onclick = commitEdit;
-
-                    var cancelSkillBtn = document.createElement('button');
-                    cancelSkillBtn.type = 'button';
-                    cancelSkillBtn.className = 'chip-icon-btn danger';
-                    cancelSkillBtn.title = 'Cancel';
-                    cancelSkillBtn.innerHTML = '&times;';
-                    cancelSkillBtn.onclick = function() {
-                        editingSkillIndex = -1;
-                        renderSkills();
-                    };
-
-                    chip.appendChild(editInput);
-                    chip.appendChild(saveSkillBtn);
-                    chip.appendChild(cancelSkillBtn);
-                    container.appendChild(chip);
-
-                    setTimeout(function() {
-                        editInput.focus();
-                        editInput.select();
-                    }, 0);
-                    return;
                 }
 
-                var text = document.createElement('span');
-                text.textContent = skill;
-
-                var editBtn = document.createElement('button');
-                editBtn.type = 'button';
-                editBtn.className = 'chip-icon-btn';
-                editBtn.title = 'Edit Skill';
-                editBtn.innerHTML = '&#9998;';
-                editBtn.onclick = function() {
-                    editingSkillIndex = index;
-                    renderSkills();
-                };
-
-                var removeBtn = document.createElement('button');
-                removeBtn.type = 'button';
-                removeBtn.className = 'chip-icon-btn danger';
-                removeBtn.innerHTML = '&times;';
-                removeBtn.title = 'Remove Skill';
-                removeBtn.onclick = function() {
-                    currentData.skills.splice(index, 1);
-                    if (editingSkillIndex === index) editingSkillIndex = -1;
-                    markDirty(true);
-                    renderSkills();
-                };
-
-                chip.appendChild(text);
-                chip.appendChild(editBtn);
-                chip.appendChild(removeBtn);
-                container.appendChild(chip);
+                groupBox.appendChild(chipsWrap);
+                container.appendChild(groupBox);
             });
         }
 
         function addSkillFromInput() {
+            var select = document.getElementById('selectSkillGroup');
             var input = document.getElementById('inputNewSkill');
             var feedback = document.getElementById('skillFeedback');
             var val = input.value.trim();
+            var gIdx = parseInt(select.value, 10) || 0;
             feedback.textContent = '';
 
             if (!val) {
@@ -524,16 +585,20 @@
                 return;
             }
 
-            var exists = currentData.skills.some(function(s) {
+            var targetGroup = currentData.skillGroups[gIdx];
+            if (!targetGroup) return;
+
+            var exists = targetGroup.items.some(function(s) {
                 return s.toLowerCase() === val.toLowerCase();
             });
             if (exists) {
-                feedback.textContent = '"' + val + '" is already in your skills list.';
+                feedback.textContent = '"' + val + '" is already in ' + targetGroup.category + '.';
                 input.select();
                 return;
             }
 
-            currentData.skills.push(val);
+            targetGroup.items.push(val);
+            syncFlatSkills();
             input.value = '';
             markDirty(true);
             renderSkills();
@@ -809,12 +874,13 @@
         });
 
         function collectFormValues() {
-            if (editingSkillIndex !== -1) {
+            if (editingSkillPos) {
                 var openSkillInput = document.querySelector('.skill-inline-input');
                 if (openSkillInput && openSkillInput.value.trim()) {
-                    currentData.skills[editingSkillIndex] = openSkillInput.value.trim();
+                    currentData.skillGroups[editingSkillPos.groupIndex].items[editingSkillPos.itemIndex] = openSkillInput.value.trim();
+                    syncFlatSkills();
                 }
-                editingSkillIndex = -1;
+                editingSkillPos = null;
                 renderSkills();
             }
 
@@ -829,6 +895,7 @@
             currentData.about.title = document.getElementById('inputAboutTitle').value.trim();
             currentData.about.p1 = document.getElementById('inputAboutP1').value.trim();
             currentData.about.p2 = document.getElementById('inputAboutP2').value.trim();
+            currentData.about.p3 = document.getElementById('inputAboutP3').value.trim();
 
             currentData.profile.fullName = document.getElementById('inputProfileName').value.trim();
             currentData.profile.university = document.getElementById('inputProfileUniversity').value.trim();
@@ -890,7 +957,7 @@
                 function() {
                     resetPortfolioData();
                     currentData = getPortfolioData();
-                    editingSkillIndex = -1;
+                    editingSkillPos = null;
                     populateForm();
                     savePortfolioDataWithSync(currentData).then(function() {
                         markDirty(false);

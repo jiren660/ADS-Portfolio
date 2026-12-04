@@ -1,5 +1,5 @@
 var DEFAULT_PORTFOLIO = {
-    defaultsVersion: 3,
+    defaultsVersion: 4,
     theme: "obsidian",
     hero: {
         introLabel: "BS Computer Science",
@@ -12,8 +12,9 @@ var DEFAULT_PORTFOLIO = {
     },
     about: {
         title: "About Me",
-        p1: "Hi, I am Kim Natividad, a BS Computer Science student at Western Mindanao State University (WMSU) in Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.",
-        p2: "My main focus is on web development and information systems. I enjoy creating practical solutions that help organize data, streamline workflows, and solve real-world problems."
+        p1: "Hi, I'm Kim Natividad, a BS Computer Science student at Western Mindanao State University (WMSU) in Zamboanga City.",
+        p2: "I enjoy building websites and developing systems that solve real-world problems. I work with both front-end and back-end development, from designing user interfaces to managing databases and system functions.",
+        p3: "I'm also interested in software development, information systems, and technology. I enjoy learning new tools, exploring creative ideas, and turning them into useful and practical solutions."
     },
     profile: {
         fullName: "Kim Natividad",
@@ -22,12 +23,56 @@ var DEFAULT_PORTFOLIO = {
         focus: "Web & System Development",
         location: "Zamboanga City, Philippines"
     },
+    skillGroups: [
+        {
+            category: "Programming & Web Development",
+            items: [
+                "HTML & CSS",
+                "JavaScript",
+                "PHP",
+                "Responsive Web Design",
+                "Front-End & Back-End Development"
+            ]
+        },
+        {
+            category: "Database & Tools",
+            items: [
+                "MySQL",
+                "Database Management",
+                "XAMPP",
+                "Git & GitHub",
+                "Visual Studio Code"
+            ]
+        },
+        {
+            category: "Other Technical Skills",
+            items: [
+                "System Analysis & Design",
+                "CRUD Operations",
+                "API Integration & Fetch API",
+                "GIS-Based System Development",
+                "UI/UX Design",
+                "Problem-Solving & Debugging"
+            ]
+        }
+    ],
     skills: [
         "HTML & CSS",
         "JavaScript",
-        "PHP & MySQL",
+        "PHP",
+        "Responsive Web Design",
+        "Front-End & Back-End Development",
+        "MySQL",
         "Database Management",
-        "Git & GitHub"
+        "XAMPP",
+        "Git & GitHub",
+        "Visual Studio Code",
+        "System Analysis & Design",
+        "CRUD Operations",
+        "API Integration & Fetch API",
+        "GIS-Based System Development",
+        "UI/UX Design",
+        "Problem-Solving & Debugging"
     ],
     projects: [
         {
@@ -86,6 +131,18 @@ function cloneDefaults() {
     return JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO));
 }
 
+function flattenSkillGroups(groups) {
+    var flat = [];
+    (groups || []).forEach(function(group) {
+        if (group && Array.isArray(group.items)) {
+            group.items.forEach(function(item) {
+                if (item) flat.push(item);
+            });
+        }
+    });
+    return flat;
+}
+
 function mergePortfolioData(parsed) {
     var base = cloneDefaults();
     if (!parsed || typeof parsed !== "object") {
@@ -108,7 +165,7 @@ function mergePortfolioData(parsed) {
         projects = base.projects;
     }
 
-    if (!parsed.defaultsVersion || parsed.defaultsVersion < base.defaultsVersion) {
+    if (!parsed.defaultsVersion || parsed.defaultsVersion < 2) {
         if (projects.length === 0) {
             projects = base.projects;
         } else {
@@ -125,10 +182,35 @@ function mergePortfolioData(parsed) {
     }
 
     var aboutData = Object.assign({}, base.about, parsed.about || {});
-    var oldAboutP1 = "Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.";
-    if ((!parsed.defaultsVersion || parsed.defaultsVersion < base.defaultsVersion) && (!aboutData.p1 || aboutData.p1 === oldAboutP1)) {
-        aboutData.p1 = base.about.p1;
+    var oldAboutP1A = "Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.";
+    var oldAboutP1B = "Hi, I am Kim Natividad, a BS Computer Science student at Western Mindanao State University (WMSU) in Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.";
+    var oldAboutP2 = "My main focus is on web development and information systems. I enjoy creating practical solutions that help organize data, streamline workflows, and solve real-world problems.";
+
+    if (!parsed.defaultsVersion || parsed.defaultsVersion < 4) {
+        if (!aboutData.p1 || aboutData.p1 === oldAboutP1A || aboutData.p1 === oldAboutP1B) {
+            aboutData.p1 = base.about.p1;
+        }
+        if (!aboutData.p2 || aboutData.p2 === oldAboutP2) {
+            aboutData.p2 = base.about.p2;
+        }
+        if (!aboutData.p3) {
+            aboutData.p3 = base.about.p3;
+        }
     }
+
+    var skillGroups;
+    if (Array.isArray(parsed.skillGroups) && parsed.skillGroups.length > 0 && parsed.defaultsVersion >= 4) {
+        skillGroups = parsed.skillGroups.map(function(g) {
+            return {
+                category: (g && g.category) ? g.category : "Skills",
+                items: (g && Array.isArray(g.items)) ? g.items.slice() : []
+            };
+        });
+    } else {
+        skillGroups = base.skillGroups;
+    }
+
+    var flatSkills = flattenSkillGroups(skillGroups);
 
     return {
         defaultsVersion: base.defaultsVersion,
@@ -136,7 +218,8 @@ function mergePortfolioData(parsed) {
         hero: Object.assign({}, base.hero, parsed.hero || {}),
         about: aboutData,
         profile: Object.assign({}, base.profile, parsed.profile || {}),
-        skills: Array.isArray(parsed.skills) ? parsed.skills.slice() : base.skills,
+        skillGroups: skillGroups,
+        skills: flatSkills,
         projects: projects,
         contact: Object.assign({}, base.contact, parsed.contact || {}),
         footer: Object.assign({}, base.footer, parsed.footer || {})
