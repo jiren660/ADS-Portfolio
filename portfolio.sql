@@ -1,0 +1,79 @@
+-- Portfolio Database Schema
+-- ADS133 / Kim Natividad Portfolio
+
+CREATE DATABASE IF NOT EXISTS `portfolio_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `portfolio_db`;
+
+-- 1. Settings & General Info Table
+CREATE TABLE IF NOT EXISTS `portfolio_settings` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `theme` VARCHAR(50) DEFAULT 'navy',
+    `hero_intro` VARCHAR(255) DEFAULT 'BS Computer Science',
+    `hero_name` VARCHAR(255) DEFAULT 'Hello, I am Kim!',
+    `hero_tagline` VARCHAR(255) DEFAULT 'Aspiring Web & System Developer',
+    `hero_bio` TEXT,
+    `btn_projects_text` VARCHAR(100) DEFAULT 'View Projects',
+    `btn_contact_text` VARCHAR(100) DEFAULT 'Contact Me',
+    `about_title` VARCHAR(255) DEFAULT 'About Me',
+    `about_p1` TEXT,
+    `about_p2` TEXT,
+    `contact_intro` TEXT,
+    `contact_fb_text` VARCHAR(255) DEFAULT 'facebook.com/jiren606',
+    `contact_fb_url` VARCHAR(255) DEFAULT 'https://www.facebook.com/jiren606',
+    `contact_email` VARCHAR(255) DEFAULT 'natividad.kim06@gmail.com',
+    `footer_text` VARCHAR(255) DEFAULT '© 2025 Kim Natividad. All Rights Reserved.',
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- 2. Skills Table
+CREATE TABLE IF NOT EXISTS `portfolio_skills` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `skill_name` VARCHAR(100) NOT NULL,
+    `sort_order` INT DEFAULT 0
+);
+
+-- 3. Projects Table
+CREATE TABLE IF NOT EXISTS `portfolio_projects` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `title` VARCHAR(255) NOT NULL,
+    `description` TEXT,
+    `tools` VARCHAR(255),
+    `link` VARCHAR(255),
+    `btn_text` VARCHAR(100) DEFAULT 'View Project',
+    `sort_order` INT DEFAULT 0
+);
+
+-- Insert Default Initial Data
+INSERT INTO `portfolio_settings` (
+    `theme`, `hero_intro`, `hero_name`, `hero_tagline`, `hero_bio`,
+    `btn_projects_text`, `btn_contact_text`, `about_title`, `about_p1`, `about_p2`,
+    `contact_intro`, `contact_fb_text`, `contact_fb_url`, `contact_email`, `footer_text`
+) VALUES (
+    'navy',
+    'BS Computer Science',
+    'Hello, I am Kim!',
+    'Aspiring Web & System Developer',
+    'Welcome to my portfolio website. I am a computer science student from Zamboanga City who enjoys building practical web applications and database-driven systems.',
+    'View Projects',
+    'Contact Me',
+    'About Me',
+    'Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.',
+    'My main focus is on web development and information systems. I enjoy creating practical solutions that help organize data, streamline workflows, and solve real-world problems.',
+    'Feel free to message or contact me through any of my accounts below:',
+    'facebook.com/jiren606',
+    'https://www.facebook.com/jiren606',
+    'natividad.kim06@gmail.com',
+    '© 2025 Kim Natividad. All Rights Reserved.'
+);
+
+INSERT INTO `portfolio_skills` (`skill_name`, `sort_order`) VALUES
+('HTML & CSS', 1),
+('JavaScript', 2),
+('PHP & MySQL', 3),
+('Database Management', 4),
+('Git & GitHub', 5);
+
+INSERT INTO `portfolio_projects` (`title`, `description`, `tools`, `link`, `btn_text`, `sort_order`) VALUES
+('RentEasy', 'A website that lets users browse and rent houses, dormitories, or apartments. Built using HTML, CSS, and JavaScript.', 'HTML, CSS, JavaScript, Netlify', 'https://renteasywd.netlify.app/', 'View Project', 1),
+('DepEd Inventory System', 'An inventory system built for DepEd Zamboanga City Division during our internship to track office equipment and supplies.', 'PHP, MySQL, JavaScript, Git', 'https://github.com/Axxer001/DepEd-ZC_Inventory-System', 'View Source Code', 2),
+('Captain Tams', 'A collaborative web project developed for Captain Tams to manage Project Developments.', 'PHP, Web App, GitHub', 'https://github.com/jajames-22/Captain_tams', 'View Source Code', 3);

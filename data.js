@@ -1,0 +1,108 @@
+var DEFAULT_PORTFOLIO = {
+    theme: "navy",
+    hero: {
+        introLabel: "BS Computer Science",
+        name: "Hello, I am Kim!",
+        tagline: "Aspiring Web & System Developer",
+        bio: "Welcome to my portfolio website. I am a computer science student from Zamboanga City who enjoys building practical web applications and database-driven systems.",
+        btnProjectsText: "View Projects",
+        btnContactText: "Contact Me"
+    },
+    about: {
+        title: "About Me",
+        p1: "Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.",
+        p2: "My main focus is on web development and information systems. I enjoy creating practical solutions that help organize data, streamline workflows, and solve real-world problems."
+    },
+    skills: [
+        "HTML & CSS",
+        "JavaScript",
+        "PHP & MySQL",
+        "Database Management",
+        "Git & GitHub"
+    ],
+    projects: [
+        {
+            id: "proj-1",
+            title: "RentEasy",
+            desc: "A website that lets users browse and rent houses, dormitories, or apartments. Built using HTML, CSS, and JavaScript.",
+            tools: "HTML, CSS, JavaScript, Netlify",
+            link: "https://renteasywd.netlify.app/",
+            btnText: "View Project"
+        },
+        {
+            id: "proj-2",
+            title: "DepEd Inventory System",
+            desc: "An inventory system built for DepEd Zamboanga City Division during our internship to track office equipment and supplies.",
+            tools: "PHP, MySQL, JavaScript, Git",
+            link: "https://github.com/Axxer001/DepEd-ZC_Inventory-System",
+            btnText: "View Source Code"
+        },
+        {
+            id: "proj-3",
+            title: "Captain Tams",
+            desc: "A collaborative web project developed for Captain Tams to manage Project Developments.",
+            tools: "PHP, Web App, GitHub",
+            link: "https://github.com/jajames-22/Captain_tams",
+            btnText: "View Source Code"
+        }
+    ],
+    contact: {
+        intro: "Feel free to message or contact me through any of my accounts below:",
+        facebookText: "facebook.com/jiren606",
+        facebookUrl: "https://www.facebook.com/jiren606",
+        email: "natividad.kim06@gmail.com"
+    },
+    footer: {
+        text: "© 2025 Kim Natividad. All Rights Reserved."
+    }
+};
+
+function getPortfolioData() {
+    try {
+        var stored = localStorage.getItem("kim_portfolio_data");
+        if (stored) {
+            var parsed = JSON.parse(stored);
+            return Object.assign({}, DEFAULT_PORTFOLIO, parsed);
+        }
+    } catch (e) {
+        console.error(e);
+    }
+    return DEFAULT_PORTFOLIO;
+}
+
+function savePortfolioData(data) {
+    try {
+        localStorage.setItem("kim_portfolio_data", JSON.stringify(data));
+
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            fetch("api.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            }).catch(function(err) {
+                console.log("Database sync note:", err);
+            });
+        }
+
+        return true;
+    } catch (e) {
+        console.error(e);
+        return false;
+    }
+}
+
+function resetPortfolioData() {
+    try {
+        localStorage.removeItem("kim_portfolio_data");
+        return true;
+    } catch (e) {
+        console.error(e);
+        return false;
+    }
+}
+
+function applyTheme(themeName) {
+    var validThemes = ["navy", "black", "crimson", "white"];
+    var theme = validThemes.indexOf(themeName) !== -1 ? themeName : "navy";
+    document.body.setAttribute("data-theme", theme);
+}
