@@ -6,24 +6,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kim Natividad | Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
     <script src="data.js"></script>
 </head>
 
 <body>
 
-    <nav>
-        <div class="nav-container">
-            <a href="#home" class="nav-brand">My Portfolio</a>
-            <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+    <!-- Background Decorative Elements -->
+    <div class="glow-orb" style="top: 10%; left: -10%;"></div>
+    <div class="glow-orb" style="top: 40%; right: -10%; background: var(--accent-color);"></div>
+    <div class="glow-orb" style="bottom: 10%; left: 10%;"></div>
+
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">PORTFOLIO</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
                 <div class="user-menu-wrapper">
-                    <button type="button" class="user-icon-btn" id="userMenuBtn" aria-label="User Menu" title="User Menu">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <button type="button" class="user-icon-btn" id="userMenuBtn" aria-label="User Menu" title="Customize Portfolio">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                         </svg>
                     </button>
@@ -31,110 +39,165 @@
                         <a href="edit.html" class="dropdown-item">Edit Portfolio</a>
                     </div>
                 </div>
+                <button type="button" class="menu-toggle" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-    <section id="home">
-        <div class="container">
-            <p class="intro-label" id="heroIntro">BS Computer Science</p>
-            <h1 id="heroName">Hello, I am Kim!</h1>
-            <p class="tagline" id="heroTagline">Aspiring Web &amp; System Developer</p>
-            <p class="bio" id="heroBio">
-                Welcome to my portfolio website. I am a computer science student from Zamboanga City who enjoys building
-                practical web applications and database-driven systems.
-            </p>
-            <div class="hero-actions">
-                <a href="#projects" class="btn btn-light" id="btnProjects">View Projects</a>
-                <a href="#contact" class="btn btn-outline" id="btnContact">Contact Me</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="about">
-        <div class="container">
-            <h2 id="aboutTitle">About Me</h2>
-            <div class="about-text">
-                <p id="aboutP1">
-                    Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning
-                    software development from front-end design to back-end logic.
+    <main class="container">
+        <!-- Hero Section -->
+        <section id="home" class="hero reveal active">
+            <div class="hero-text">
+                <span class="portfolio-label stagger-1" id="heroIntro">BS Computer Science</span>
+                <h1 class="headline stagger-2" id="heroName">Hello, I am Kim!</h1>
+                <p class="sub-headline stagger-2" id="heroTagline">Aspiring Web &amp; System Developer</p>
+                <p class="description stagger-3" id="heroBio">
+                    Welcome to my portfolio website. I am a computer science student from Zamboanga City who enjoys building
+                    practical web applications and database-driven systems.
                 </p>
-                <p id="aboutP2">
-                    My main focus is on web development and information systems. I enjoy creating practical solutions
-                    that help organize data, streamline workflows, and solve real-world problems.
-                </p>
+                <div class="hero-btns stagger-3">
+                    <a href="#projects" class="contact-me primary" id="btnProjects">View Projects</a>
+                    <a href="#contact" class="contact-me secondary" id="btnContact">Contact Me</a>
+                </div>
             </div>
-
-            <h3>Skills &amp; Technologies</h3>
-            <div class="skills-list" id="skillsList">
-                <span class="skill-tag">HTML &amp; CSS</span>
-                <span class="skill-tag">JavaScript</span>
-                <span class="skill-tag">PHP &amp; MySQL</span>
-                <span class="skill-tag">Database Management</span>
-                <span class="skill-tag">Git &amp; GitHub</span>
+            <div class="hero-image stagger-2">
+                <img src="assets/kimberly.png" alt="Kim Natividad">
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="projects">
-        <div class="container">
-            <h2>My Projects</h2>
-            <div class="projects-grid" id="projectsGrid">
+        <!-- About Section -->
+        <section id="about" class="about reveal">
+            <div class="about-header stagger-1">
+                <h2 id="aboutTitle">About Me</h2>
+                <div class="line"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-text stagger-2">
+                    <span class="label">Background</span>
+                    <p id="aboutP1">
+                        Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning
+                        software development from front-end design to back-end logic.
+                    </p>
+                    <p id="aboutP2">
+                        My main focus is on web development and information systems. I enjoy creating practical solutions
+                        that help organize data, streamline workflows, and solve real-world problems.
+                    </p>
 
+                    <h3>Skills &amp; Technologies</h3>
+                    <div class="project-tags" id="skillsList">
+                        <span class="tag">HTML &amp; CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">PHP &amp; MySQL</span>
+                        <span class="tag">Database Management</span>
+                        <span class="tag">Git &amp; GitHub</span>
+                    </div>
+                </div>
+                <div class="personal-details stagger-3">
+                    <div class="detail-item">
+                        <span class="detail-label">Name</span>
+                        <p>Kim Natividad</p>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Degree</span>
+                        <p>BS Computer Science</p>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Focus</span>
+                        <p>Web &amp; System Development</p>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Location</span>
+                        <p>Zamboanga City, Philippines</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="work reveal">
+            <div class="about-header stagger-1">
+                <h2>my projects</h2>
+                <div class="line"></div>
+            </div>
+            <div class="projects-grid stagger-2" id="projectsGrid">
                 <div class="project-card">
+                    <span class="project-index">Project 01</span>
                     <h3>RentEasy</h3>
                     <p class="project-desc">
                         A website that lets users browse and rent houses, dormitories, or apartments. Built using HTML,
                         CSS, and JavaScript.
                     </p>
-                    <p class="project-tools">HTML, CSS, JavaScript, Netlify</p>
-                    <a href="https://renteasywd.netlify.app/" target="_blank" class="btn btn-dark">View Project</a>
-                </div>
-
-                <div class="project-card">
-                    <h3>DepEd Inventory System</h3>
-                    <p class="project-desc">
-                        An inventory system built for DepEd Zamboanga City Division during our internship to track office
-                        equipment and supplies.
-                    </p>
-                    <p class="project-tools">PHP, MySQL, JavaScript, Git</p>
-                    <a href="https://github.com/Axxer001/DepEd-ZC_Inventory-System" target="_blank" class="btn btn-dark">View Source Code</a>
-                </div>
-
-                <div class="project-card">
-                    <h3>Captain Tams</h3>
-                    <p class="project-desc">
-                        A collaborative web project developed for Captain Tams to manage Project Developments.
-                    </p>
-                    <p class="project-tools">PHP, Web App, GitHub</p>
-                    <a href="https://github.com/jajames-22/Captain_tams" target="_blank" class="btn btn-dark">View Source Code</a>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="contact">
-        <div class="container">
-            <h2>Contact Me</h2>
-            <p class="contact-intro" id="contactIntro">
-                Feel free to message or contact me through any of my accounts below:
-            </p>
-            <div class="contact-details">
-                <div class="contact-row">
-                    <span class="contact-label">Facebook:</span>
-                    <a href="https://www.facebook.com/jiren606" target="_blank" id="contactFb">facebook.com/jiren606</a>
-                </div>
-                <div class="contact-row">
-                    <span class="contact-label">Email:</span>
-                    <a href="mailto:natividad.kim06@gmail.com" id="contactEmail">natividad.kim06@gmail.com</a>
+                    <div class="project-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Netlify</span>
+                    </div>
+                    <a href="https://renteasywd.netlify.app/" target="_blank" rel="noopener noreferrer" class="contact-me project-btn">View Project</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer>
-        <p id="footerText">&copy; 2025 Kim Natividad. All Rights Reserved.</p>
+        <!-- Contact Section -->
+        <section id="contact" class="reveal">
+            <div class="about-header stagger-1">
+                <h2>get in touch</h2>
+                <div class="line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card stagger-2">
+                    <h3>Let's work together</h3>
+                    <p id="contactIntro">
+                        Feel free to message or contact me through any of my accounts below:
+                    </p>
+                    <div class="contact-btns">
+                        <a href="mailto:natividad.kim06@gmail.com" class="contact-me primary" id="contactEmailBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            Send an Email
+                        </a>
+                        <a href="https://www.facebook.com/jiren606" target="_blank" rel="noopener noreferrer" class="contact-me secondary" id="contactFbBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                            Message on Facebook
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-info-list stagger-3">
+                    <div class="info-item">
+                        <span>Email</span>
+                        <p><a href="mailto:natividad.kim06@gmail.com" id="contactEmail">natividad.kim06@gmail.com</a></p>
+                    </div>
+                    <div class="info-item">
+                        <span>Facebook</span>
+                        <p><a href="https://www.facebook.com/jiren606" target="_blank" rel="noopener noreferrer" id="contactFb">facebook.com/jiren606</a></p>
+                    </div>
+                    <div class="info-item">
+                        <span>Focus</span>
+                        <p>Web &amp; System Development</p>
+                    </div>
+                    <div class="info-item">
+                        <span>Location</span>
+                        <p>Zamboanga City, Philippines</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container reveal">
+        <div class="footer-content">
+            <div class="footer-logo">KIM NATIVIDAD</div>
+            <p class="footer-copy" id="footerText">&copy; 2025 Kim Natividad. All Rights Reserved.</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
     </footer>
 
     <script>
@@ -162,7 +225,7 @@
                 skillsContainer.innerHTML = '';
                 data.skills.forEach(function(skill) {
                     var span = document.createElement('span');
-                    span.className = 'skill-tag';
+                    span.className = 'tag';
                     span.textContent = skill;
                     skillsContainer.appendChild(span);
                 });
@@ -171,9 +234,13 @@
             if (data.projects && Array.isArray(data.projects)) {
                 var projectsContainer = document.getElementById('projectsGrid');
                 projectsContainer.innerHTML = '';
-                data.projects.forEach(function(proj) {
+                data.projects.forEach(function(proj, index) {
                     var card = document.createElement('div');
                     card.className = 'project-card';
+
+                    var indexLabel = document.createElement('span');
+                    indexLabel.className = 'project-index';
+                    indexLabel.textContent = 'Project ' + String(index + 1).padStart(2, '0');
 
                     var title = document.createElement('h3');
                     title.textContent = proj.title || 'Untitled Project';
@@ -182,20 +249,27 @@
                     desc.className = 'project-desc';
                     desc.textContent = proj.desc || '';
 
-                    var tools = document.createElement('p');
-                    tools.className = 'project-tools';
-                    tools.textContent = proj.tools || '';
+                    var tagsWrap = document.createElement('div');
+                    tagsWrap.className = 'project-tags';
+                    var toolsList = (proj.tools || '').split(',').map(function(t) { return t.trim(); }).filter(Boolean);
+                    toolsList.forEach(function(tool) {
+                        var tag = document.createElement('span');
+                        tag.className = 'tag';
+                        tag.textContent = tool;
+                        tagsWrap.appendChild(tag);
+                    });
 
                     var btn = document.createElement('a');
-                    btn.className = 'btn btn-dark';
+                    btn.className = 'contact-me project-btn';
                     btn.href = proj.link || '#';
                     btn.target = '_blank';
                     btn.rel = 'noopener noreferrer';
                     btn.textContent = proj.btnText || 'View Project';
 
+                    card.appendChild(indexLabel);
                     card.appendChild(title);
                     card.appendChild(desc);
-                    card.appendChild(tools);
+                    card.appendChild(tagsWrap);
                     card.appendChild(btn);
 
                     projectsContainer.appendChild(card);
@@ -206,13 +280,18 @@
                 if (data.contact.intro) document.getElementById('contactIntro').textContent = data.contact.intro;
                 if (data.contact.facebookText) {
                     var fbLink = document.getElementById('contactFb');
+                    var fbBtn = document.getElementById('contactFbBtn');
+                    var fbUrl = data.contact.facebookUrl || ('https://' + data.contact.facebookText);
                     fbLink.textContent = data.contact.facebookText;
-                    fbLink.href = data.contact.facebookUrl || ('https://' + data.contact.facebookText);
+                    fbLink.href = fbUrl;
+                    if (fbBtn) fbBtn.href = fbUrl;
                 }
                 if (data.contact.email) {
                     var emailLink = document.getElementById('contactEmail');
+                    var emailBtn = document.getElementById('contactEmailBtn');
                     emailLink.textContent = data.contact.email;
                     emailLink.href = 'mailto:' + data.contact.email;
+                    if (emailBtn) emailBtn.href = 'mailto:' + data.contact.email;
                 }
             }
 
@@ -220,21 +299,79 @@
                 document.getElementById('footerText').textContent = data.footer.text;
             }
 
+            // User Dropdown Menu
             var userMenuBtn = document.getElementById('userMenuBtn');
             var userDropdown = document.getElementById('userDropdown');
-
             if (userMenuBtn && userDropdown) {
                 userMenuBtn.addEventListener('click', function(e) {
                     e.stopPropagation();
                     userDropdown.classList.toggle('show');
                 });
-
                 document.addEventListener('click', function(e) {
                     if (!userMenuBtn.contains(e.target) && !userDropdown.contains(e.target)) {
                         userDropdown.classList.remove('show');
                     }
                 });
             }
+
+            // Mobile Menu Toggle
+            var menuToggle = document.querySelector('.menu-toggle');
+            var navLinks = document.querySelector('.nav-links');
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', function() {
+                    menuToggle.classList.toggle('active');
+                    navLinks.classList.toggle('active');
+                });
+                document.querySelectorAll('.nav-links a').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        menuToggle.classList.remove('active');
+                        navLinks.classList.remove('active');
+                    });
+                });
+            }
+
+            // Header Scroll Effect
+            var header = document.querySelector('header');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Scroll Reveal Animation
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+                document.querySelectorAll('.reveal').forEach(function(el) {
+                    observer.observe(el);
+                });
+            } else {
+                document.querySelectorAll('.reveal').forEach(function(el) {
+                    el.classList.add('active');
+                });
+            }
+
+            // Magnetic Hover Effect on Logo & User Icon
+            var magneticElements = document.querySelectorAll('.logo, .user-icon-btn');
+            magneticElements.forEach(function(el) {
+                el.addEventListener('mousemove', function(e) {
+                    var rect = el.getBoundingClientRect();
+                    var x = e.clientX - rect.left - rect.width / 2;
+                    var y = e.clientY - rect.top - rect.height / 2;
+                    el.style.transform = 'translate(' + (x * 0.25) + 'px, ' + (y * 0.25) + 'px)';
+                });
+                el.addEventListener('mouseleave', function() {
+                    el.style.transform = '';
+                });
+            });
         });
     </script>
 

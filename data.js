@@ -1,5 +1,5 @@
 var DEFAULT_PORTFOLIO = {
-    theme: "navy",
+    theme: "obsidian",
     hero: {
         introLabel: "BS Computer Science",
         name: "Hello, I am Kim!",
@@ -102,7 +102,7 @@ function resetPortfolioData() {
 }
 
 function applyTheme(themeName) {
-    var validThemes = ["navy", "black", "crimson", "white"];
-    var theme = validThemes.indexOf(themeName) !== -1 ? themeName : "navy";
+    var validThemes = ["obsidian", "navy", "black", "crimson", "white"];
+    var theme = validThemes.indexOf(themeName) !== -1 ? themeName : "obsidian";
     document.body.setAttribute("data-theme", theme);
 }

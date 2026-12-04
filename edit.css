@@ -123,6 +123,7 @@ body {
     display: inline-block;
 }
 
+.dot-obsidian { background-color: #030712; border-color: #60a5fa; }
 .dot-navy { background-color: #0f2347; }
 .dot-black { background-color: #111111; }
 .dot-crimson { background-color: #881337; }

@@ -27,7 +27,7 @@ try {
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS `portfolio_settings` (
             `id` INT AUTO_INCREMENT PRIMARY KEY,
-            `theme` VARCHAR(50) DEFAULT 'navy',
+            `theme` VARCHAR(50) DEFAULT 'obsidian',
             `hero_intro` VARCHAR(255) DEFAULT 'BS Computer Science',
             `hero_name` VARCHAR(255) DEFAULT 'Hello, I am Kim!',
             `hero_tagline` VARCHAR(255) DEFAULT 'Aspiring Web & System Developer',
@@ -71,7 +71,7 @@ try {
                 `btn_projects_text`, `btn_contact_text`, `about_title`, `about_p1`, `about_p2`,
                 `contact_intro`, `contact_fb_text`, `contact_fb_url`, `contact_email`, `footer_text`
             ) VALUES (
-                'navy', 'BS Computer Science', 'Hello, I am Kim!', 'Aspiring Web & System Developer',
+                'obsidian', 'BS Computer Science', 'Hello, I am Kim!', 'Aspiring Web & System Developer',
                 'Welcome to my portfolio website. I am a computer science student from Zamboanga City who enjoys building practical web applications and database-driven systems.',
                 'View Projects', 'Contact Me', 'About Me',
                 'Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.',
@@ -118,7 +118,7 @@ try {
         ");
 
         $stmtUp->execute([
-            ':theme' => $data['theme'] ?? 'navy',
+            ':theme' => $data['theme'] ?? 'obsidian',
             ':hero_intro' => $data['hero']['introLabel'] ?? '',
             ':hero_name' => $data['hero']['name'] ?? '',
             ':hero_tagline' => $data['hero']['tagline'] ?? '',
