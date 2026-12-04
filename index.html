@@ -79,8 +79,9 @@
                 <div class="about-text stagger-2">
                     <span class="label">Background</span>
                     <p id="aboutP1">
-                        Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning
-                        software development from front-end design to back-end logic.
+                        Hi, I am Kim Natividad, a BS Computer Science student at Western Mindanao State University (WMSU)
+                        in Zamboanga City. I enjoy coding websites and learning software development from front-end
+                        design to back-end logic.
                     </p>
                     <p id="aboutP2">
                         My main focus is on web development and information systems. I enjoy creating practical solutions
@@ -100,6 +101,10 @@
                     <div class="detail-item">
                         <span class="detail-label">Name</span>
                         <p id="profileName">Kim Natividad</p>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">University</span>
+                        <p id="profileUniversity">Western Mindanao State University (WMSU)</p>
                     </div>
                     <div class="detail-item">
                         <span class="detail-label">Degree</span>
@@ -230,6 +235,7 @@
                         var heroPhotoEl = document.getElementById('heroPhoto');
                         if (heroPhotoEl) heroPhotoEl.alt = data.profile.fullName;
                     }
+                    if (data.profile.university) document.getElementById('profileUniversity').textContent = data.profile.university;
                     if (data.profile.degree) document.getElementById('profileDegree').textContent = data.profile.degree;
                     if (data.profile.focus) {
                         document.getElementById('profileFocus').textContent = data.profile.focus;

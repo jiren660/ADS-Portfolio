@@ -192,6 +192,11 @@
                 </div>
             </div>
 
+            <div class="form-group">
+                <label for="inputProfileUniversity">University</label>
+                <input type="text" id="inputProfileUniversity" placeholder="Western Mindanao State University (WMSU)">
+            </div>
+
             <div class="form-row">
                 <div class="form-group">
                     <label for="inputProfileFocus">Main Focus</label>
@@ -385,6 +390,7 @@
             document.getElementById('inputAboutP2').value = currentData.about.p2 || '';
 
             document.getElementById('inputProfileName').value = currentData.profile.fullName || '';
+            document.getElementById('inputProfileUniversity').value = currentData.profile.university || '';
             document.getElementById('inputProfileDegree').value = currentData.profile.degree || '';
             document.getElementById('inputProfileFocus').value = currentData.profile.focus || '';
             document.getElementById('inputProfileLocation').value = currentData.profile.location || '';
@@ -825,6 +831,7 @@
             currentData.about.p2 = document.getElementById('inputAboutP2').value.trim();
 
             currentData.profile.fullName = document.getElementById('inputProfileName').value.trim();
+            currentData.profile.university = document.getElementById('inputProfileUniversity').value.trim();
             currentData.profile.degree = document.getElementById('inputProfileDegree').value.trim();
             currentData.profile.focus = document.getElementById('inputProfileFocus').value.trim();
             currentData.profile.location = document.getElementById('inputProfileLocation').value.trim();

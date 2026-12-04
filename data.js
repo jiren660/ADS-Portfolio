@@ -1,5 +1,5 @@
 var DEFAULT_PORTFOLIO = {
-    defaultsVersion: 2,
+    defaultsVersion: 3,
     theme: "obsidian",
     hero: {
         introLabel: "BS Computer Science",
@@ -12,11 +12,12 @@ var DEFAULT_PORTFOLIO = {
     },
     about: {
         title: "About Me",
-        p1: "Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.",
+        p1: "Hi, I am Kim Natividad, a BS Computer Science student at Western Mindanao State University (WMSU) in Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.",
         p2: "My main focus is on web development and information systems. I enjoy creating practical solutions that help organize data, streamline workflows, and solve real-world problems."
     },
     profile: {
         fullName: "Kim Natividad",
+        university: "Western Mindanao State University (WMSU)",
         degree: "BS Computer Science",
         focus: "Web & System Development",
         location: "Zamboanga City, Philippines"
@@ -123,11 +124,17 @@ function mergePortfolioData(parsed) {
         }
     }
 
+    var aboutData = Object.assign({}, base.about, parsed.about || {});
+    var oldAboutP1 = "Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.";
+    if ((!parsed.defaultsVersion || parsed.defaultsVersion < base.defaultsVersion) && (!aboutData.p1 || aboutData.p1 === oldAboutP1)) {
+        aboutData.p1 = base.about.p1;
+    }
+
     return {
         defaultsVersion: base.defaultsVersion,
         theme: parsed.theme || base.theme,
         hero: Object.assign({}, base.hero, parsed.hero || {}),
-        about: Object.assign({}, base.about, parsed.about || {}),
+        about: aboutData,
         profile: Object.assign({}, base.profile, parsed.profile || {}),
         skills: Array.isArray(parsed.skills) ? parsed.skills.slice() : base.skills,
         projects: projects,

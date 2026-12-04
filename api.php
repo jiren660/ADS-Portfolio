@@ -74,7 +74,7 @@ try {
                 'obsidian', 'BS Computer Science', 'Hello, I am Kim!', 'Aspiring Web & System Developer',
                 'Welcome to my portfolio website. I am a computer science student from Zamboanga City who enjoys building practical web applications and database-driven systems.',
                 'View Projects', 'Contact Me', 'About Me',
-                'Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.',
+                'Hi, I am Kim Natividad, a BS Computer Science student at Western Mindanao State University (WMSU) in Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.',
                 'My main focus is on web development and information systems. I enjoy creating practical solutions that help organize data, streamline workflows, and solve real-world problems.',
                 'Feel free to message or contact me through any of my accounts below:',
                 'facebook.com/jiren606', 'https://www.facebook.com/jiren606', 'natividad.kim06@gmail.com', '© 2025 Kim Natividad. All Rights Reserved.'
