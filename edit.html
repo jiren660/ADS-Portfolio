@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Editor | Customizer</title>
     <link rel="stylesheet" href="edit.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
     <script src="data.js"></script>
 </head>
 
@@ -14,31 +17,49 @@
     <header class="admin-header">
         <div class="header-container">
             <div class="header-title">
-                <h1>Portfolio Admin &amp; Customizer</h1>
-                <p>Customize descriptions, add/edit projects, manage skills, and choose color themes</p>
+                <div class="header-brand-row">
+                    <h1>Portfolio Editor</h1>
+                    <span class="status-pill saved" id="dirtyStatus">Saved</span>
+                </div>
+                <p>Customize your theme, profile, photo, skills, projects, and contact info</p>
             </div>
             <div class="header-actions">
-                <button type="button" class="btn btn-danger-outline" id="resetBtn">Reset Defaults</button>
+                <a href="index.html" class="btn btn-secondary btn-sm">&larr; View Portfolio</a>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="resetBtn">Reset Defaults</button>
             </div>
         </div>
     </header>
 
     <main class="admin-container">
 
-        <div id="saveAlert" class="alert-box">
-            Changes saved successfully! <a href="index.html">View your live portfolio &rarr;</a>
+        <nav class="section-nav" aria-label="Editor sections">
+            <a href="#panelTheme">Theme</a>
+            <a href="#panelHero">Hero &amp; Photo</a>
+            <a href="#panelAbout">About &amp; Profile</a>
+            <a href="#panelSkills">Skills</a>
+            <a href="#panelProjects">Projects</a>
+            <a href="#panelContact">Contact &amp; Footer</a>
+        </nav>
+
+        <div id="saveAlert" class="alert-box" role="status">
+            <span id="saveAlertText">Changes saved successfully!</span>
+            <a href="index.html">View Live Portfolio &rarr;</a>
         </div>
 
-        <section class="panel">
-            <h2>Color Theme</h2>
-            <p class="panel-desc">Select your preferred color palette for the entire portfolio website:</p>
+        <section class="panel" id="panelTheme">
+            <div class="panel-header">
+                <div>
+                    <h2>Color Theme</h2>
+                    <p class="panel-desc">Select a color palette &mdash; previews live right away:</p>
+                </div>
+            </div>
             <div class="theme-selector">
                 <label class="theme-option" id="themeObsidianOpt">
                     <input type="radio" name="portfolioTheme" value="obsidian">
                     <span class="theme-color-dot dot-obsidian"></span>
                     <div>
-                        <strong>Obsidian Dark</strong>
-                        <div style="font-size: 11px; color: #64748b;">Glassmorphism &amp; Blue Glow</div>
+                        <span class="theme-name">Obsidian Dark</span>
+                        <span class="theme-sub">Glass &amp; Blue Glow</span>
                     </div>
                 </label>
 
@@ -46,8 +67,8 @@
                     <input type="radio" name="portfolioTheme" value="navy">
                     <span class="theme-color-dot dot-navy"></span>
                     <div>
-                        <strong>Navy Blue</strong>
-                        <div style="font-size: 11px; color: #64748b;">Classic Navy &amp; White</div>
+                        <span class="theme-name">Navy Blue</span>
+                        <span class="theme-sub">Deep Navy Glass</span>
                     </div>
                 </label>
 
@@ -55,8 +76,8 @@
                     <input type="radio" name="portfolioTheme" value="black">
                     <span class="theme-color-dot dot-black"></span>
                     <div>
-                        <strong>Black &amp; White</strong>
-                        <div style="font-size: 11px; color: #64748b;">Monochrome Sharp</div>
+                        <span class="theme-name">Black &amp; White</span>
+                        <span class="theme-sub">Monochrome Dark</span>
                     </div>
                 </label>
 
@@ -64,8 +85,8 @@
                     <input type="radio" name="portfolioTheme" value="crimson">
                     <span class="theme-color-dot dot-crimson"></span>
                     <div>
-                        <strong>Crimson Red</strong>
-                        <div style="font-size: 11px; color: #64748b;">Deep Crimson &amp; White</div>
+                        <span class="theme-name">Crimson Red</span>
+                        <span class="theme-sub">Deep Crimson Glass</span>
                     </div>
                 </label>
 
@@ -73,16 +94,34 @@
                     <input type="radio" name="portfolioTheme" value="white">
                     <span class="theme-color-dot dot-white"></span>
                     <div>
-                        <strong>Clean White</strong>
-                        <div style="font-size: 11px; color: #64748b;">Royal Blue &amp; Light</div>
+                        <span class="theme-name">Clean White</span>
+                        <span class="theme-sub">Light &amp; Royal Blue</span>
                     </div>
                 </label>
             </div>
         </section>
 
-        <section class="panel">
-            <h2>Hero Section</h2>
-            <p class="panel-desc">Customize your landing introduction and greeting:</p>
+        <section class="panel" id="panelHero">
+            <div class="panel-header">
+                <div>
+                    <h2>Hero &amp; Photo</h2>
+                    <p class="panel-desc">Customize your landing greeting, bio, call-to-action buttons, and photo:</p>
+                </div>
+            </div>
+
+            <div class="photo-editor-box">
+                <img src="assets/kimberly.png" alt="Portfolio Photo Preview" class="photo-preview" id="heroPhotoPreview">
+                <div class="photo-controls">
+                    <label for="inputHeroPhotoUrl" style="margin-bottom: 0;">Profile Photo Path or URL</label>
+                    <input type="text" id="inputHeroPhotoUrl" placeholder="assets/kimberly.png">
+                    <div class="photo-btn-row">
+                        <input type="file" id="inputHeroPhotoFile" accept="image/*" hidden>
+                        <button type="button" class="btn btn-secondary btn-sm" id="btnUploadPhoto">Upload Image</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="btnResetPhoto">Use Default Photo</button>
+                        <span class="photo-hint">Supports local images (auto-resized for browser storage).</span>
+                    </div>
+                </div>
+            </div>
 
             <div class="form-row">
                 <div class="form-group">
@@ -117,9 +156,13 @@
             </div>
         </section>
 
-        <section class="panel">
-            <h2>About Me Section</h2>
-            <p class="panel-desc">Customize your background and career focus:</p>
+        <section class="panel" id="panelAbout">
+            <div class="panel-header">
+                <div>
+                    <h2>About &amp; Profile Details</h2>
+                    <p class="panel-desc">Customize your background story and profile details card:</p>
+                </div>
+            </div>
 
             <div class="form-group">
                 <label for="inputAboutTitle">Section Title</label>
@@ -135,38 +178,74 @@
                 <label for="inputAboutP2">Second Paragraph</label>
                 <textarea id="inputAboutP2" rows="3" placeholder="Second paragraph description..."></textarea>
             </div>
+
+            <div class="subsection-title">Profile Card &amp; Info Details</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="inputProfileName">Full Name</label>
+                    <input type="text" id="inputProfileName" placeholder="Kim Natividad">
+                </div>
+                <div class="form-group">
+                    <label for="inputProfileDegree">Degree / Title</label>
+                    <input type="text" id="inputProfileDegree" placeholder="BS Computer Science">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="inputProfileFocus">Main Focus</label>
+                    <input type="text" id="inputProfileFocus" placeholder="Web & System Development">
+                </div>
+                <div class="form-group">
+                    <label for="inputProfileLocation">Location</label>
+                    <input type="text" id="inputProfileLocation" placeholder="Zamboanga City, Philippines">
+                </div>
+            </div>
         </section>
 
-        <section class="panel">
-            <h2>Skills Management (CRUD)</h2>
-            <p class="panel-desc">Add, edit, or delete skills displayed on your portfolio:</p>
+        <section class="panel" id="panelSkills">
+            <div class="panel-header">
+                <div>
+                    <h2>Skills Management</h2>
+                    <p class="panel-desc">Add, edit inline, or remove skills displayed on your portfolio:</p>
+                </div>
+                <span class="count-badge" id="skillsCountBadge">0 Skills</span>
+            </div>
 
             <div class="skills-manager">
-                <div class="skills-list-edit" id="skillsListEdit">
-                </div>
+                <div class="skills-list-edit" id="skillsListEdit"></div>
 
                 <div class="add-skill-box">
-                    <input type="text" id="inputNewSkill" placeholder="Enter skill (e.g. Python, React, SQL)">
+                    <input type="text" id="inputNewSkill" placeholder="Add a skill (press Enter or click Add)">
                     <button type="button" class="btn btn-primary" id="btnAddSkill">+ Add Skill</button>
                 </div>
+                <div class="inline-feedback" id="skillFeedback"></div>
             </div>
         </section>
 
-        <section class="panel">
-            <h2>Projects Management (CRUD)</h2>
-            <p class="panel-desc">Add, edit, or remove your featured projects:</p>
-
-            <div class="projects-manager" id="projectsListEdit">
+        <section class="panel" id="panelProjects">
+            <div class="panel-header">
+                <div>
+                    <h2>Projects Management</h2>
+                    <p class="panel-desc">Add, edit, reorder, or remove your featured projects:</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                    <span class="count-badge" id="projectsCountBadge">0 Projects</span>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnAddProject">+ Add Project</button>
+                </div>
             </div>
 
-            <div style="margin-top: 18px;">
-                <button type="button" class="btn btn-secondary" id="btnAddProject">+ Add New Project</button>
-            </div>
+            <div class="projects-manager" id="projectsListEdit"></div>
         </section>
 
-        <section class="panel">
-            <h2>Contact Information</h2>
-            <p class="panel-desc">Manage your contact details and socials:</p>
+        <section class="panel" id="panelContact">
+            <div class="panel-header">
+                <div>
+                    <h2>Contact &amp; Footer</h2>
+                    <p class="panel-desc">Manage your contact details, social links, and footer copyright:</p>
+                </div>
+            </div>
 
             <div class="form-group">
                 <label for="inputContactIntro">Contact Intro Message</label>
@@ -184,17 +263,15 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="inputEmail">Email Address</label>
-                <input type="email" id="inputEmail" placeholder="e.g. natividad.kim06@gmail.com">
-            </div>
-        </section>
-
-        <section class="panel">
-            <h2>Footer Settings</h2>
-            <div class="form-group">
-                <label for="inputFooterText">Footer Copyright Text</label>
-                <input type="text" id="inputFooterText" placeholder="&copy; 2025 Kim Natividad. All Rights Reserved.">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="inputEmail">Email Address</label>
+                    <input type="email" id="inputEmail" placeholder="e.g. natividad.kim06@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label for="inputFooterText">Footer Copyright Text</label>
+                    <input type="text" id="inputFooterText" placeholder="&copy; 2025 Kim Natividad. All Rights Reserved.">
+                </div>
             </div>
         </section>
 
@@ -203,14 +280,85 @@
     <div class="bottom-bar">
         <div class="bottom-container">
             <a href="index.html" class="btn btn-secondary">Cancel</a>
-            <button type="button" class="btn btn-primary" id="btnSaveBottom">Save All Changes</button>
+            <div class="bottom-actions">
+                <button type="button" class="btn btn-secondary" id="btnSaveStay">Save Changes</button>
+                <button type="button" class="btn btn-primary" id="btnSaveView">Save &amp; View Portfolio</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <h3 id="modalTitle">Confirm Action</h3>
+            <p id="modalMessage">Are you sure?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="modalCancelBtn">Cancel</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="modalConfirmBtn">Confirm</button>
+            </div>
         </div>
     </div>
 
     <script>
         var currentData = getPortfolioData();
+        var editingSkillIndex = -1;
+        var isDirty = false;
+        var pendingModalConfirm = null;
+
+        function markDirty(dirty) {
+            isDirty = dirty;
+            var pill = document.getElementById('dirtyStatus');
+            if (dirty) {
+                pill.textContent = 'Unsaved Changes';
+                pill.className = 'status-pill dirty';
+            } else {
+                pill.textContent = 'Saved';
+                pill.className = 'status-pill saved';
+            }
+        }
+
+        function showAlert(message, isError) {
+            var alertBox = document.getElementById('saveAlert');
+            var alertText = document.getElementById('saveAlertText');
+            alertText.textContent = message;
+            alertBox.classList.toggle('error', Boolean(isError));
+            alertBox.classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openConfirmModal(title, message, confirmLabel, onConfirm) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modalConfirmBtn').textContent = confirmLabel || 'Confirm';
+            pendingModalConfirm = onConfirm;
+            document.getElementById('confirmModal').classList.add('open');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('open');
+            pendingModalConfirm = null;
+        }
+
+        document.getElementById('modalCancelBtn').addEventListener('click', closeConfirmModal);
+        document.getElementById('confirmModal').addEventListener('click', function(e) {
+            if (e.target === this) closeConfirmModal();
+        });
+        document.getElementById('modalConfirmBtn').addEventListener('click', function() {
+            var fn = pendingModalConfirm;
+            closeConfirmModal();
+            if (typeof fn === 'function') fn();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeConfirmModal();
+        });
+
+        function updatePhotoPreview(src) {
+            var preview = document.getElementById('heroPhotoPreview');
+            preview.src = src || 'assets/kimberly.png';
+        }
 
         function populateForm() {
+            applyTheme(currentData.theme);
+
             var radios = document.querySelectorAll('input[name="portfolioTheme"]');
             radios.forEach(function(r) {
                 if (r.value === currentData.theme) {
@@ -220,6 +368,10 @@
                     r.parentElement.classList.remove('active');
                 }
             });
+
+            var photoVal = currentData.hero.photo || 'assets/kimberly.png';
+            document.getElementById('inputHeroPhotoUrl').value = photoVal;
+            updatePhotoPreview(photoVal);
 
             document.getElementById('inputHeroIntro').value = currentData.hero.introLabel || '';
             document.getElementById('inputHeroName').value = currentData.hero.name || '';
@@ -231,6 +383,11 @@
             document.getElementById('inputAboutTitle').value = currentData.about.title || '';
             document.getElementById('inputAboutP1').value = currentData.about.p1 || '';
             document.getElementById('inputAboutP2').value = currentData.about.p2 || '';
+
+            document.getElementById('inputProfileName').value = currentData.profile.fullName || '';
+            document.getElementById('inputProfileDegree').value = currentData.profile.degree || '';
+            document.getElementById('inputProfileFocus').value = currentData.profile.focus || '';
+            document.getElementById('inputProfileLocation').value = currentData.profile.location || '';
 
             renderSkills();
             renderProjects();
@@ -245,43 +402,159 @@
 
         function renderSkills() {
             var container = document.getElementById('skillsListEdit');
+            var badge = document.getElementById('skillsCountBadge');
             container.innerHTML = '';
+            badge.textContent = currentData.skills.length + (currentData.skills.length === 1 ? ' Skill' : ' Skills');
+
+            if (currentData.skills.length === 0) {
+                var empty = document.createElement('div');
+                empty.className = 'empty-state';
+                empty.style.width = '100%';
+                empty.textContent = 'No skills yet. Add your first skill below.';
+                container.appendChild(empty);
+                return;
+            }
+
             currentData.skills.forEach(function(skill, index) {
                 var chip = document.createElement('div');
                 chip.className = 'skill-chip-edit';
 
+                if (editingSkillIndex === index) {
+                    var editInput = document.createElement('input');
+                    editInput.type = 'text';
+                    editInput.className = 'skill-inline-input';
+                    editInput.value = skill;
+
+                    function commitEdit() {
+                        var updated = editInput.value.trim();
+                        if (updated) {
+                            currentData.skills[index] = updated;
+                            markDirty(true);
+                        }
+                        editingSkillIndex = -1;
+                        renderSkills();
+                    }
+
+                    editInput.addEventListener('keydown', function(e) {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            commitEdit();
+                        } else if (e.key === 'Escape') {
+                            editingSkillIndex = -1;
+                            renderSkills();
+                        }
+                    });
+
+                    var saveSkillBtn = document.createElement('button');
+                    saveSkillBtn.type = 'button';
+                    saveSkillBtn.className = 'chip-icon-btn';
+                    saveSkillBtn.title = 'Save Skill';
+                    saveSkillBtn.textContent = '✓';
+                    saveSkillBtn.onclick = commitEdit;
+
+                    var cancelSkillBtn = document.createElement('button');
+                    cancelSkillBtn.type = 'button';
+                    cancelSkillBtn.className = 'chip-icon-btn danger';
+                    cancelSkillBtn.title = 'Cancel';
+                    cancelSkillBtn.innerHTML = '&times;';
+                    cancelSkillBtn.onclick = function() {
+                        editingSkillIndex = -1;
+                        renderSkills();
+                    };
+
+                    chip.appendChild(editInput);
+                    chip.appendChild(saveSkillBtn);
+                    chip.appendChild(cancelSkillBtn);
+                    container.appendChild(chip);
+
+                    setTimeout(function() {
+                        editInput.focus();
+                        editInput.select();
+                    }, 0);
+                    return;
+                }
+
                 var text = document.createElement('span');
                 text.textContent = skill;
 
+                var editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'chip-icon-btn';
+                editBtn.title = 'Edit Skill';
+                editBtn.innerHTML = '&#9998;';
+                editBtn.onclick = function() {
+                    editingSkillIndex = index;
+                    renderSkills();
+                };
+
                 var removeBtn = document.createElement('button');
                 removeBtn.type = 'button';
-                removeBtn.className = 'btn-remove-skill';
+                removeBtn.className = 'chip-icon-btn danger';
                 removeBtn.innerHTML = '&times;';
                 removeBtn.title = 'Remove Skill';
                 removeBtn.onclick = function() {
                     currentData.skills.splice(index, 1);
+                    if (editingSkillIndex === index) editingSkillIndex = -1;
+                    markDirty(true);
                     renderSkills();
                 };
 
                 chip.appendChild(text);
+                chip.appendChild(editBtn);
                 chip.appendChild(removeBtn);
                 container.appendChild(chip);
             });
         }
 
-        document.getElementById('btnAddSkill').addEventListener('click', function() {
+        function addSkillFromInput() {
             var input = document.getElementById('inputNewSkill');
+            var feedback = document.getElementById('skillFeedback');
             var val = input.value.trim();
-            if (val) {
-                currentData.skills.push(val);
-                input.value = '';
-                renderSkills();
+            feedback.textContent = '';
+
+            if (!val) {
+                feedback.textContent = 'Please enter a skill name first.';
+                input.focus();
+                return;
+            }
+
+            var exists = currentData.skills.some(function(s) {
+                return s.toLowerCase() === val.toLowerCase();
+            });
+            if (exists) {
+                feedback.textContent = '"' + val + '" is already in your skills list.';
+                input.select();
+                return;
+            }
+
+            currentData.skills.push(val);
+            input.value = '';
+            markDirty(true);
+            renderSkills();
+            input.focus();
+        }
+
+        document.getElementById('btnAddSkill').addEventListener('click', addSkillFromInput);
+        document.getElementById('inputNewSkill').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addSkillFromInput();
             }
         });
 
-        function renderProjects() {
+        function renderProjects(focusIndex) {
             var container = document.getElementById('projectsListEdit');
+            var badge = document.getElementById('projectsCountBadge');
             container.innerHTML = '';
+            badge.textContent = currentData.projects.length + (currentData.projects.length === 1 ? ' Project' : ' Projects');
+
+            if (currentData.projects.length === 0) {
+                var empty = document.createElement('div');
+                empty.className = 'empty-state';
+                empty.textContent = 'No projects added yet. Click "+ Add Project" above to create one.';
+                container.appendChild(empty);
+                return;
+            }
 
             currentData.projects.forEach(function(proj, index) {
                 var card = document.createElement('div');
@@ -293,43 +566,90 @@
                 var title = document.createElement('h4');
                 title.textContent = 'Project #' + (index + 1) + ': ' + (proj.title || 'Untitled');
 
-                var delBtn = document.createElement('button');
-                delBtn.type = 'button';
-                delBtn.className = 'btn btn-danger-outline';
-                delBtn.textContent = 'Delete Project';
-                delBtn.onclick = function() {
-                    if (confirm('Are you sure you want to delete this project?')) {
-                        currentData.projects.splice(index, 1);
-                        renderProjects();
-                    }
+                var actions = document.createElement('div');
+                actions.className = 'project-card-actions';
+
+                var upBtn = document.createElement('button');
+                upBtn.type = 'button';
+                upBtn.className = 'btn btn-secondary btn-sm';
+                upBtn.textContent = '↑';
+                upBtn.title = 'Move Up';
+                upBtn.disabled = index === 0;
+                upBtn.onclick = function() {
+                    var item = currentData.projects.splice(index, 1)[0];
+                    currentData.projects.splice(index - 1, 0, item);
+                    markDirty(true);
+                    renderProjects();
                 };
 
+                var downBtn = document.createElement('button');
+                downBtn.type = 'button';
+                downBtn.className = 'btn btn-secondary btn-sm';
+                downBtn.textContent = '↓';
+                downBtn.title = 'Move Down';
+                downBtn.disabled = index === currentData.projects.length - 1;
+                downBtn.onclick = function() {
+                    var item = currentData.projects.splice(index, 1)[0];
+                    currentData.projects.splice(index + 1, 0, item);
+                    markDirty(true);
+                    renderProjects();
+                };
+
+                var delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'btn btn-danger-outline btn-sm';
+                delBtn.textContent = 'Delete';
+                delBtn.onclick = function() {
+                    openConfirmModal(
+                        'Delete Project',
+                        'Remove "' + (proj.title || 'Untitled Project') + '" from your portfolio?',
+                        'Delete',
+                        function() {
+                            currentData.projects.splice(index, 1);
+                            markDirty(true);
+                            renderProjects();
+                        }
+                    );
+                };
+
+                actions.appendChild(upBtn);
+                actions.appendChild(downBtn);
+                actions.appendChild(delBtn);
+
                 header.appendChild(title);
-                header.appendChild(delBtn);
+                header.appendChild(actions);
                 card.appendChild(header);
 
                 var titleGroup = document.createElement('div');
                 titleGroup.className = 'form-group';
-                titleGroup.innerHTML = '<label>Project Title</label>';
+                var titleLabel = document.createElement('label');
+                titleLabel.textContent = 'Project Title';
                 var titleInput = document.createElement('input');
                 titleInput.type = 'text';
                 titleInput.value = proj.title || '';
+                titleInput.placeholder = 'e.g. Portfolio Website';
                 titleInput.oninput = function() {
                     proj.title = titleInput.value;
                     title.textContent = 'Project #' + (index + 1) + ': ' + (proj.title || 'Untitled');
+                    markDirty(true);
                 };
+                titleGroup.appendChild(titleLabel);
                 titleGroup.appendChild(titleInput);
                 card.appendChild(titleGroup);
 
                 var descGroup = document.createElement('div');
                 descGroup.className = 'form-group';
-                descGroup.innerHTML = '<label>Description</label>';
+                var descLabel = document.createElement('label');
+                descLabel.textContent = 'Description';
                 var descInput = document.createElement('textarea');
                 descInput.rows = 2;
                 descInput.value = proj.desc || '';
+                descInput.placeholder = 'Briefly describe what this project does...';
                 descInput.oninput = function() {
                     proj.desc = descInput.value;
+                    markDirty(true);
                 };
+                descGroup.appendChild(descLabel);
                 descGroup.appendChild(descInput);
                 card.appendChild(descGroup);
 
@@ -338,25 +658,33 @@
 
                 var toolsGroup = document.createElement('div');
                 toolsGroup.className = 'form-group';
-                toolsGroup.innerHTML = '<label>Tools / Tech Used</label>';
+                var toolsLabel = document.createElement('label');
+                toolsLabel.textContent = 'Tools / Tech Used (comma-separated)';
                 var toolsInput = document.createElement('input');
                 toolsInput.type = 'text';
                 toolsInput.value = proj.tools || '';
+                toolsInput.placeholder = 'HTML, CSS, JavaScript';
                 toolsInput.oninput = function() {
                     proj.tools = toolsInput.value;
+                    markDirty(true);
                 };
+                toolsGroup.appendChild(toolsLabel);
                 toolsGroup.appendChild(toolsInput);
                 row.appendChild(toolsGroup);
 
                 var btnTextGroup = document.createElement('div');
                 btnTextGroup.className = 'form-group';
-                btnTextGroup.innerHTML = '<label>Button Label</label>';
+                var btnLabel = document.createElement('label');
+                btnLabel.textContent = 'Button Label';
                 var btnTextInput = document.createElement('input');
                 btnTextInput.type = 'text';
                 btnTextInput.value = proj.btnText || 'View Project';
+                btnTextInput.placeholder = 'View Project';
                 btnTextInput.oninput = function() {
                     proj.btnText = btnTextInput.value;
+                    markDirty(true);
                 };
+                btnTextGroup.appendChild(btnLabel);
                 btnTextGroup.appendChild(btnTextInput);
                 row.appendChild(btnTextGroup);
 
@@ -364,17 +692,29 @@
 
                 var linkGroup = document.createElement('div');
                 linkGroup.className = 'form-group';
-                linkGroup.innerHTML = '<label>Project Link URL</label>';
+                var linkLabel = document.createElement('label');
+                linkLabel.textContent = 'Project Link URL';
                 var linkInput = document.createElement('input');
                 linkInput.type = 'url';
                 linkInput.value = proj.link || '';
+                linkInput.placeholder = 'https://github.com/...';
                 linkInput.oninput = function() {
                     proj.link = linkInput.value;
+                    markDirty(true);
                 };
+                linkGroup.appendChild(linkLabel);
                 linkGroup.appendChild(linkInput);
                 card.appendChild(linkGroup);
 
                 container.appendChild(card);
+
+                if (focusIndex === index) {
+                    setTimeout(function() {
+                        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        titleInput.focus();
+                        titleInput.select();
+                    }, 50);
+                }
             });
         }
 
@@ -387,9 +727,61 @@
                 link: 'https://',
                 btnText: 'View Project'
             });
-            renderProjects();
+            markDirty(true);
+            renderProjects(currentData.projects.length - 1);
         });
 
+        // Photo Upload & Preview
+        document.getElementById('inputHeroPhotoUrl').addEventListener('input', function() {
+            var val = this.value.trim();
+            updatePhotoPreview(val || 'assets/kimberly.png');
+            markDirty(true);
+        });
+
+        document.getElementById('btnUploadPhoto').addEventListener('click', function() {
+            document.getElementById('inputHeroPhotoFile').click();
+        });
+
+        document.getElementById('btnResetPhoto').addEventListener('click', function() {
+            document.getElementById('inputHeroPhotoUrl').value = 'assets/kimberly.png';
+            updatePhotoPreview('assets/kimberly.png');
+            markDirty(true);
+        });
+
+        document.getElementById('inputHeroPhotoFile').addEventListener('change', function(e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            var reader = new FileReader();
+            reader.onload = function(evt) {
+                var img = new Image();
+                img.onload = function() {
+                    var maxSize = 720;
+                    var w = img.width;
+                    var h = img.height;
+                    if (w > h && w > maxSize) {
+                        h = Math.round((h * maxSize) / w);
+                        w = maxSize;
+                    } else if (h >= w && h > maxSize) {
+                        w = Math.round((w * maxSize) / h);
+                        h = maxSize;
+                    }
+                    var canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    var ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    var dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    document.getElementById('inputHeroPhotoUrl').value = dataUrl;
+                    updatePhotoPreview(dataUrl);
+                    markDirty(true);
+                };
+                img.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Theme live preview
         document.querySelectorAll('input[name="portfolioTheme"]').forEach(function(radio) {
             radio.addEventListener('change', function() {
                 document.querySelectorAll('.theme-option').forEach(function(opt) {
@@ -397,15 +789,29 @@
                 });
                 radio.parentElement.classList.add('active');
                 currentData.theme = radio.value;
+                applyTheme(radio.value);
+                markDirty(true);
             });
         });
 
-        function saveAll() {
-            var confirmed = confirm("Are you sure you want to save these changes to your portfolio?");
-            if (!confirmed) {
-                return;
+        // Track dirty state across static inputs
+        document.querySelectorAll('#panelHero input:not([type="file"]), #panelHero textarea, #panelAbout input, #panelAbout textarea, #panelContact input').forEach(function(el) {
+            el.addEventListener('input', function() {
+                markDirty(true);
+            });
+        });
+
+        function collectFormValues() {
+            if (editingSkillIndex !== -1) {
+                var openSkillInput = document.querySelector('.skill-inline-input');
+                if (openSkillInput && openSkillInput.value.trim()) {
+                    currentData.skills[editingSkillIndex] = openSkillInput.value.trim();
+                }
+                editingSkillIndex = -1;
+                renderSkills();
             }
 
+            currentData.hero.photo = document.getElementById('inputHeroPhotoUrl').value.trim() || 'assets/kimberly.png';
             currentData.hero.introLabel = document.getElementById('inputHeroIntro').value.trim();
             currentData.hero.name = document.getElementById('inputHeroName').value.trim();
             currentData.hero.tagline = document.getElementById('inputHeroTagline').value.trim();
@@ -417,34 +823,83 @@
             currentData.about.p1 = document.getElementById('inputAboutP1').value.trim();
             currentData.about.p2 = document.getElementById('inputAboutP2').value.trim();
 
+            currentData.profile.fullName = document.getElementById('inputProfileName').value.trim();
+            currentData.profile.degree = document.getElementById('inputProfileDegree').value.trim();
+            currentData.profile.focus = document.getElementById('inputProfileFocus').value.trim();
+            currentData.profile.location = document.getElementById('inputProfileLocation').value.trim();
+
             currentData.contact.intro = document.getElementById('inputContactIntro').value.trim();
             currentData.contact.facebookText = document.getElementById('inputFbText').value.trim();
             currentData.contact.facebookUrl = document.getElementById('inputFbUrl').value.trim();
             currentData.contact.email = document.getElementById('inputEmail').value.trim();
 
             currentData.footer.text = document.getElementById('inputFooterText').value.trim();
-
-            var saved = savePortfolioData(currentData);
-            if (saved) {
-                alert("Portfolio saved successfully!");
-                window.location.href = "index.html";
-            } else {
-                alert("Error saving data. Please try again.");
-            }
         }
 
-        document.getElementById('btnSaveBottom').addEventListener('click', saveAll);
+        function handleSave(redirectAfter) {
+            collectFormValues();
+
+            var btnStay = document.getElementById('btnSaveStay');
+            var btnView = document.getElementById('btnSaveView');
+            btnStay.disabled = true;
+            btnView.disabled = true;
+
+            savePortfolioDataWithSync(currentData).then(function(result) {
+                btnStay.disabled = false;
+                btnView.disabled = false;
+
+                if (!result.savedLocal) {
+                    showAlert('Could not save changes to browser storage (image may be too large).', true);
+                    return;
+                }
+
+                markDirty(false);
+
+                if (redirectAfter) {
+                    window.location.href = 'index.html';
+                } else {
+                    var msg = result.syncedServer
+                        ? 'Changes saved to browser and database!'
+                        : 'Changes saved successfully!';
+                    showAlert(msg, false);
+                }
+            });
+        }
+
+        document.getElementById('btnSaveStay').addEventListener('click', function() {
+            handleSave(false);
+        });
+
+        document.getElementById('btnSaveView').addEventListener('click', function() {
+            handleSave(true);
+        });
 
         document.getElementById('resetBtn').addEventListener('click', function() {
-            if (confirm('Are you sure you want to reset everything back to the default portfolio? Any custom changes will be deleted.')) {
-                resetPortfolioData();
-                currentData = getPortfolioData();
-                populateForm();
-                alert('Portfolio has been reset to defaults.');
-            }
+            openConfirmModal(
+                'Reset Portfolio to Defaults',
+                'This will discard all custom edits and restore the original default portfolio content and Obsidian Dark theme.',
+                'Reset Defaults',
+                function() {
+                    resetPortfolioData();
+                    currentData = getPortfolioData();
+                    editingSkillIndex = -1;
+                    populateForm();
+                    savePortfolioDataWithSync(currentData).then(function() {
+                        markDirty(false);
+                        showAlert('Portfolio has been reset to defaults.', false);
+                    });
+                }
+            );
         });
 
         populateForm();
+
+        syncPortfolioFromServer().then(function(serverMerged) {
+            if (serverMerged && !isDirty) {
+                currentData = serverMerged;
+                populateForm();
+            }
+        });
     </script>
 
 </body>

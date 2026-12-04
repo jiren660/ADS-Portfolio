@@ -6,12 +6,19 @@ var DEFAULT_PORTFOLIO = {
         tagline: "Aspiring Web & System Developer",
         bio: "Welcome to my portfolio website. I am a computer science student from Zamboanga City who enjoys building practical web applications and database-driven systems.",
         btnProjectsText: "View Projects",
-        btnContactText: "Contact Me"
+        btnContactText: "Contact Me",
+        photo: "assets/kimberly.png"
     },
     about: {
         title: "About Me",
         p1: "Hi, I am Kim Natividad, a BSCS student from Zamboanga City. I enjoy coding websites and learning software development from front-end design to back-end logic.",
         p2: "My main focus is on web development and information systems. I enjoy creating practical solutions that help organize data, streamline workflows, and solve real-world problems."
+    },
+    profile: {
+        fullName: "Kim Natividad",
+        degree: "BS Computer Science",
+        focus: "Web & System Development",
+        location: "Zamboanga City, Philippines"
     },
     skills: [
         "HTML & CSS",
@@ -57,38 +64,124 @@ var DEFAULT_PORTFOLIO = {
     }
 };
 
+function cloneDefaults() {
+    return JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO));
+}
+
+function mergePortfolioData(parsed) {
+    var base = cloneDefaults();
+    if (!parsed || typeof parsed !== "object") {
+        return base;
+    }
+
+    return {
+        theme: parsed.theme || base.theme,
+        hero: Object.assign({}, base.hero, parsed.hero || {}),
+        about: Object.assign({}, base.about, parsed.about || {}),
+        profile: Object.assign({}, base.profile, parsed.profile || {}),
+        skills: Array.isArray(parsed.skills) ? parsed.skills.slice() : base.skills,
+        projects: Array.isArray(parsed.projects) ? parsed.projects.map(function(p, idx) {
+            return Object.assign({
+                id: "proj-" + (idx + 1),
+                title: "",
+                desc: "",
+                tools: "",
+                link: "",
+                btnText: "View Project"
+            }, p || {});
+        }) : base.projects,
+        contact: Object.assign({}, base.contact, parsed.contact || {}),
+        footer: Object.assign({}, base.footer, parsed.footer || {})
+    };
+}
+
 function getPortfolioData() {
     try {
         var stored = localStorage.getItem("kim_portfolio_data");
         if (stored) {
-            var parsed = JSON.parse(stored);
-            return Object.assign({}, DEFAULT_PORTFOLIO, parsed);
+            return mergePortfolioData(JSON.parse(stored));
         }
     } catch (e) {
         console.error(e);
     }
-    return DEFAULT_PORTFOLIO;
+    return cloneDefaults();
+}
+
+function isHttpProtocol() {
+    return window.location.protocol === "http:" || window.location.protocol === "https:";
 }
 
 function savePortfolioData(data) {
+    var normalized = mergePortfolioData(data);
     try {
-        localStorage.setItem("kim_portfolio_data", JSON.stringify(data));
-
-        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-            fetch("api.php", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(data)
-            }).catch(function(err) {
-                console.log("Database sync note:", err);
-            });
-        }
-
-        return true;
+        localStorage.setItem("kim_portfolio_data", JSON.stringify(normalized));
     } catch (e) {
         console.error(e);
         return false;
     }
+    return true;
+}
+
+function savePortfolioDataWithSync(data) {
+    var ok = savePortfolioData(data);
+    if (!ok) {
+        return Promise.resolve({ savedLocal: false, syncedServer: false });
+    }
+
+    if (!isHttpProtocol()) {
+        return Promise.resolve({ savedLocal: true, syncedServer: false });
+    }
+
+    return fetch("api.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(mergePortfolioData(data))
+    }).then(function(res) {
+        var contentType = res.headers.get("content-type") || "";
+        if (!res.ok || contentType.indexOf("application/json") === -1) {
+            return { savedLocal: true, syncedServer: false };
+        }
+        return res.json().then(function(json) {
+            return { savedLocal: true, syncedServer: Boolean(json && json.success) };
+        });
+    }).catch(function() {
+        return { savedLocal: true, syncedServer: false };
+    });
+}
+
+function syncPortfolioFromServer() {
+    if (!isHttpProtocol()) {
+        return Promise.resolve(null);
+    }
+
+    return fetch("api.php", { method: "GET" })
+        .then(function(res) {
+            var contentType = res.headers.get("content-type") || "";
+            if (!res.ok || contentType.indexOf("application/json") === -1) {
+                return null;
+            }
+            return res.json();
+        })
+        .then(function(serverData) {
+            if (!serverData || serverData.success === false) {
+                return null;
+            }
+            var localStored = null;
+            try {
+                var raw = localStorage.getItem("kim_portfolio_data");
+                if (raw) localStored = JSON.parse(raw);
+            } catch (e) {
+                localStored = null;
+            }
+            var merged = mergePortfolioData(localStored || serverData);
+            if (!localStored) {
+                savePortfolioData(merged);
+            }
+            return merged;
+        })
+        .catch(function() {
+            return null;
+        });
 }
 
 function resetPortfolioData() {

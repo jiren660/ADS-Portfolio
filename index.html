@@ -65,7 +65,7 @@
                 </div>
             </div>
             <div class="hero-image stagger-2">
-                <img src="assets/kimberly.png" alt="Kim Natividad">
+                <img src="assets/kimberly.png" alt="Kim Natividad" id="heroPhoto">
             </div>
         </section>
 
@@ -99,19 +99,19 @@
                 <div class="personal-details stagger-3">
                     <div class="detail-item">
                         <span class="detail-label">Name</span>
-                        <p>Kim Natividad</p>
+                        <p id="profileName">Kim Natividad</p>
                     </div>
                     <div class="detail-item">
                         <span class="detail-label">Degree</span>
-                        <p>BS Computer Science</p>
+                        <p id="profileDegree">BS Computer Science</p>
                     </div>
                     <div class="detail-item">
                         <span class="detail-label">Focus</span>
-                        <p>Web &amp; System Development</p>
+                        <p id="profileFocus">Web &amp; System Development</p>
                     </div>
                     <div class="detail-item">
                         <span class="detail-label">Location</span>
-                        <p>Zamboanga City, Philippines</p>
+                        <p id="profileLocation">Zamboanga City, Philippines</p>
                     </div>
                 </div>
             </div>
@@ -176,11 +176,11 @@
                     </div>
                     <div class="info-item">
                         <span>Focus</span>
-                        <p>Web &amp; System Development</p>
+                        <p id="contactFocus">Web &amp; System Development</p>
                     </div>
                     <div class="info-item">
                         <span>Location</span>
-                        <p>Zamboanga City, Philippines</p>
+                        <p id="contactLocation">Zamboanga City, Philippines</p>
                     </div>
                 </div>
             </div>
@@ -202,102 +202,133 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            var data = getPortfolioData();
-            applyTheme(data.theme);
+            function renderPortfolio(data) {
+                applyTheme(data.theme);
 
-            if (data.hero) {
-                if (data.hero.introLabel) document.getElementById('heroIntro').textContent = data.hero.introLabel;
-                if (data.hero.name) document.getElementById('heroName').textContent = data.hero.name;
-                if (data.hero.tagline) document.getElementById('heroTagline').textContent = data.hero.tagline;
-                if (data.hero.bio) document.getElementById('heroBio').textContent = data.hero.bio;
-                if (data.hero.btnProjectsText) document.getElementById('btnProjects').textContent = data.hero.btnProjectsText;
-                if (data.hero.btnContactText) document.getElementById('btnContact').textContent = data.hero.btnContactText;
-            }
+                if (data.hero) {
+                    if (data.hero.introLabel) document.getElementById('heroIntro').textContent = data.hero.introLabel;
+                    if (data.hero.name) document.getElementById('heroName').textContent = data.hero.name;
+                    if (data.hero.tagline) document.getElementById('heroTagline').textContent = data.hero.tagline;
+                    if (data.hero.bio) document.getElementById('heroBio').textContent = data.hero.bio;
+                    if (data.hero.btnProjectsText) document.getElementById('btnProjects').textContent = data.hero.btnProjectsText;
+                    if (data.hero.btnContactText) document.getElementById('btnContact').textContent = data.hero.btnContactText;
+                    var heroPhoto = document.getElementById('heroPhoto');
+                    if (heroPhoto && data.hero.photo) {
+                        heroPhoto.src = data.hero.photo;
+                    }
+                }
 
-            if (data.about) {
-                if (data.about.title) document.getElementById('aboutTitle').textContent = data.about.title;
-                if (data.about.p1) document.getElementById('aboutP1').textContent = data.about.p1;
-                if (data.about.p2) document.getElementById('aboutP2').textContent = data.about.p2;
-            }
+                if (data.about) {
+                    if (data.about.title) document.getElementById('aboutTitle').textContent = data.about.title;
+                    if (data.about.p1) document.getElementById('aboutP1').textContent = data.about.p1;
+                    if (data.about.p2) document.getElementById('aboutP2').textContent = data.about.p2;
+                }
 
-            if (data.skills && Array.isArray(data.skills)) {
-                var skillsContainer = document.getElementById('skillsList');
-                skillsContainer.innerHTML = '';
-                data.skills.forEach(function(skill) {
-                    var span = document.createElement('span');
-                    span.className = 'tag';
-                    span.textContent = skill;
-                    skillsContainer.appendChild(span);
-                });
-            }
+                if (data.profile) {
+                    if (data.profile.fullName) {
+                        document.getElementById('profileName').textContent = data.profile.fullName;
+                        var heroPhotoEl = document.getElementById('heroPhoto');
+                        if (heroPhotoEl) heroPhotoEl.alt = data.profile.fullName;
+                    }
+                    if (data.profile.degree) document.getElementById('profileDegree').textContent = data.profile.degree;
+                    if (data.profile.focus) {
+                        document.getElementById('profileFocus').textContent = data.profile.focus;
+                        document.getElementById('contactFocus').textContent = data.profile.focus;
+                    }
+                    if (data.profile.location) {
+                        document.getElementById('profileLocation').textContent = data.profile.location;
+                        document.getElementById('contactLocation').textContent = data.profile.location;
+                    }
+                }
 
-            if (data.projects && Array.isArray(data.projects)) {
-                var projectsContainer = document.getElementById('projectsGrid');
-                projectsContainer.innerHTML = '';
-                data.projects.forEach(function(proj, index) {
-                    var card = document.createElement('div');
-                    card.className = 'project-card';
-
-                    var indexLabel = document.createElement('span');
-                    indexLabel.className = 'project-index';
-                    indexLabel.textContent = 'Project ' + String(index + 1).padStart(2, '0');
-
-                    var title = document.createElement('h3');
-                    title.textContent = proj.title || 'Untitled Project';
-
-                    var desc = document.createElement('p');
-                    desc.className = 'project-desc';
-                    desc.textContent = proj.desc || '';
-
-                    var tagsWrap = document.createElement('div');
-                    tagsWrap.className = 'project-tags';
-                    var toolsList = (proj.tools || '').split(',').map(function(t) { return t.trim(); }).filter(Boolean);
-                    toolsList.forEach(function(tool) {
-                        var tag = document.createElement('span');
-                        tag.className = 'tag';
-                        tag.textContent = tool;
-                        tagsWrap.appendChild(tag);
+                if (data.skills && Array.isArray(data.skills)) {
+                    var skillsContainer = document.getElementById('skillsList');
+                    skillsContainer.innerHTML = '';
+                    data.skills.forEach(function(skill) {
+                        var span = document.createElement('span');
+                        span.className = 'tag';
+                        span.textContent = skill;
+                        skillsContainer.appendChild(span);
                     });
-
-                    var btn = document.createElement('a');
-                    btn.className = 'contact-me project-btn';
-                    btn.href = proj.link || '#';
-                    btn.target = '_blank';
-                    btn.rel = 'noopener noreferrer';
-                    btn.textContent = proj.btnText || 'View Project';
-
-                    card.appendChild(indexLabel);
-                    card.appendChild(title);
-                    card.appendChild(desc);
-                    card.appendChild(tagsWrap);
-                    card.appendChild(btn);
-
-                    projectsContainer.appendChild(card);
-                });
-            }
-
-            if (data.contact) {
-                if (data.contact.intro) document.getElementById('contactIntro').textContent = data.contact.intro;
-                if (data.contact.facebookText) {
-                    var fbLink = document.getElementById('contactFb');
-                    var fbBtn = document.getElementById('contactFbBtn');
-                    var fbUrl = data.contact.facebookUrl || ('https://' + data.contact.facebookText);
-                    fbLink.textContent = data.contact.facebookText;
-                    fbLink.href = fbUrl;
-                    if (fbBtn) fbBtn.href = fbUrl;
                 }
-                if (data.contact.email) {
-                    var emailLink = document.getElementById('contactEmail');
-                    var emailBtn = document.getElementById('contactEmailBtn');
-                    emailLink.textContent = data.contact.email;
-                    emailLink.href = 'mailto:' + data.contact.email;
-                    if (emailBtn) emailBtn.href = 'mailto:' + data.contact.email;
+
+                if (data.projects && Array.isArray(data.projects)) {
+                    var projectsContainer = document.getElementById('projectsGrid');
+                    projectsContainer.innerHTML = '';
+                    data.projects.forEach(function(proj, index) {
+                        var card = document.createElement('div');
+                        card.className = 'project-card';
+
+                        var indexLabel = document.createElement('span');
+                        indexLabel.className = 'project-index';
+                        indexLabel.textContent = 'Project ' + String(index + 1).padStart(2, '0');
+
+                        var title = document.createElement('h3');
+                        title.textContent = proj.title || 'Untitled Project';
+
+                        var desc = document.createElement('p');
+                        desc.className = 'project-desc';
+                        desc.textContent = proj.desc || '';
+
+                        var tagsWrap = document.createElement('div');
+                        tagsWrap.className = 'project-tags';
+                        var toolsList = (proj.tools || '').split(',').map(function(t) { return t.trim(); }).filter(Boolean);
+                        toolsList.forEach(function(tool) {
+                            var tag = document.createElement('span');
+                            tag.className = 'tag';
+                            tag.textContent = tool;
+                            tagsWrap.appendChild(tag);
+                        });
+
+                        var btn = document.createElement('a');
+                        btn.className = 'contact-me project-btn';
+                        btn.href = proj.link || '#';
+                        btn.target = '_blank';
+                        btn.rel = 'noopener noreferrer';
+                        btn.textContent = proj.btnText || 'View Project';
+
+                        card.appendChild(indexLabel);
+                        card.appendChild(title);
+                        card.appendChild(desc);
+                        card.appendChild(tagsWrap);
+                        card.appendChild(btn);
+
+                        projectsContainer.appendChild(card);
+                    });
+                }
+
+                if (data.contact) {
+                    if (data.contact.intro) document.getElementById('contactIntro').textContent = data.contact.intro;
+                    if (data.contact.facebookText) {
+                        var fbLink = document.getElementById('contactFb');
+                        var fbBtn = document.getElementById('contactFbBtn');
+                        var fbUrl = data.contact.facebookUrl || ('https://' + data.contact.facebookText);
+                        fbLink.textContent = data.contact.facebookText;
+                        fbLink.href = fbUrl;
+                        if (fbBtn) fbBtn.href = fbUrl;
+                    }
+                    if (data.contact.email) {
+                        var emailLink = document.getElementById('contactEmail');
+                        var emailBtn = document.getElementById('contactEmailBtn');
+                        emailLink.textContent = data.contact.email;
+                        emailLink.href = 'mailto:' + data.contact.email;
+                        if (emailBtn) emailBtn.href = 'mailto:' + data.contact.email;
+                    }
+                }
+
+                if (data.footer && data.footer.text) {
+                    document.getElementById('footerText').textContent = data.footer.text;
                 }
             }
 
-            if (data.footer && data.footer.text) {
-                document.getElementById('footerText').textContent = data.footer.text;
-            }
+            var initialData = getPortfolioData();
+            renderPortfolio(initialData);
+
+            syncPortfolioFromServer().then(function(serverMerged) {
+                if (serverMerged) {
+                    renderPortfolio(serverMerged);
+                }
+            });
 
             // User Dropdown Menu
             var userMenuBtn = document.getElementById('userMenuBtn');
